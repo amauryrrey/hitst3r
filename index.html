@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HITSTER 8-BIT - Control</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+        body {
+            margin: 0; padding: 14px; min-height: 100dvh;
+            background: #0f172a; color: #f8fafc;
+            font-family: 'Pixelify Sans', system-ui, sans-serif;
+            display: flex; flex-direction: column;
+            background-image: radial-gradient(#1e293b 2px, transparent 2px);
+            background-size: 20px 20px;
+        }
+        .pf { font-family: 'Press Start 2P', monospace; }
+        #setup-screen {
+            flex: 1; display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            gap: 14px; max-width: 390px; width: 100%; margin: 0 auto; text-align: center;
+        }
+        .logo {
+            font-family: 'Press Start 2P', monospace; font-size: 1.25rem; line-height: 1.6;
+            color: #fbbf24; text-shadow: 4px 4px 0 #b91c1c; margin: 0;
+        }
+        .card {
+            width: 100%; background: #1e293b; border: 4px solid #fbbf24;
+            box-shadow: 0 6px 0 #090d1f; padding: 16px;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        input {
+            padding: 11px; font-size: 1.2rem; text-align: center;
+            border: 3px solid #38bdf8; background: #090d1f; color: white;
+            font-family: 'Pixelify Sans', sans-serif; font-weight: bold; width: 100%;
+            user-select: text; -webkit-user-select: text; outline: none;
+        }
+        #room-input { letter-spacing: 6px; font-size: 1.4rem; font-family: 'Press Start 2P', monospace; }
+        button, .link-btn {
+            padding: 13px 12px; border: 3px solid #fff;
+            font-family: 'Press Start 2P', monospace; font-size: 0.72rem; line-height: 1.4;
+            cursor: pointer; color: white; display: block; text-align: center;
+            text-decoration: none; box-shadow: 0 4px 0 #000;
+        }
+        button:active, .link-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #000; }
+        button:disabled { opacity: 0.45; cursor: not-allowed; }
+        .btn-red { background: #dc2626; border-color: #fbbf24; }
+        .btn-green { background: #16a34a; border-color: #bbf7d0; }
+        .btn-blue { background: #2563eb; border-color: #93c5fd; }
+        .btn-gold { background: #eab308; color: #090d1f; border-color: #fef08a; }
+        #status-msg { color: #fde047; font-size: 1rem; min-height: 20px; }
+
+        /* Pantalla de juego */
+        #play-screen { display: none; flex: 1; flex-direction: column; gap: 12px; }
+        #top-bar {
+            display: flex; justify-content: space-between; align-items: center;
+            background: #090d1f; border: 3px solid #fbbf24;
+            padding: 10px 12px; font-family: 'Press Start 2P', monospace; font-size: 0.65rem;
+        }
+        .box {
+            background: #1e293b; border: 4px solid #38bdf8;
+            box-shadow: 0 5px 0 #090d1f; padding: 16px; text-align: center;
+        }
+        .timeline-wrap {
+            display: flex; flex-direction: column; gap: 8px;
+            overflow-y: auto; padding-bottom: 20px;
+        }
+        .slot-btn {
+            background: #16a34a; border: 3px dashed #fde047; color: #fff;
+            padding: 12px; font-family: 'Press Start 2P', monospace; font-size: 0.68rem;
+            box-shadow: 0 3px 0 #052e16;
+        }
+        .tl-card {
+            background: #090d1f; border: 3px solid #fbbf24;
+            padding: 10px 12px; display: flex; align-items: center; gap: 12px;
+            text-align: left;
+        }
+        .tl-year {
+            font-family: 'Press Start 2P', monospace; font-size: 0.9rem;
+            background: #fbbf24; color: #090d1f; padding: 8px 6px; min-width: 72px; text-align: center;
+        }
+        .tl-info { flex: 1; line-height: 1.25; }
+        .tl-title { font-weight: bold; font-size: 1.05rem; color: #f8fafc; }
+        .tl-artist { font-size: 0.9rem; color: #94a3b8; }
+
+        .draft-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 8px 0; }
+        .draft-chip {
+            background: #2563eb; border: 2px solid #fff; padding: 5px 10px;
+            font-weight: bold; display: flex; align-items: center; gap: 6px;
+        }
+        .token-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+        .token-actions button { flex: 1; font-size: 0.6rem; padding: 10px 6px; }
+    </style>
+</head>
+<body>
+    <div id="setup-screen">
+        <h1 class="logo">💿 HITSTER<br>8-BIT 🎮</h1>
+        <div class="card">
+            <label for="name-input">TU NOMBRE DE JUGADOR:</label>
+            <input id="name-input" type="text" maxlength="14" placeholder="Ej. Mario">
+            <label for="room-input">CÓDIGO DE SALA:</label>
+            <input id="room-input" type="tel" maxlength="4" placeholder="1234">
+            <button class="btn-red" id="btn-connect">▶ PRESS START</button>
+            <div id="status-msg"></div>
+        </div>
+        <div class="card">
+            <span style="font-size:0.95rem; color:#93c5fd;">¿Esta es la pantalla de la sala?</span>
+            <a href="host.html" class="link-btn btn-gold">📺 ABRIR PANTALLA (TABLET)</a>
+        </div>
+    </div>
+
+    <div id="play-screen">
+        <div id="top-bar">
+            <span id="p-name">PLAYER</span>
+            <span>💿 <span id="p-cards">0</span> | ⭐ <span id="p-tokens">2</span></span>
+        </div>
+
+        <!-- Caja de espera / estado -->
+        <div class="box" id="status-box">
+            <div style="font-size:1.25rem; font-weight:bold;">🎮 ¡CONECTADO!</div>
+            <div id="status-sub" style="color:#93c5fd; margin-top:6px;">Mira la tablet para iniciar...</div>
+        </div>
+
+        <!-- Caja de Draft 10/n Artistas -->
+        <div class="box" id="draft-box" style="display:none;">
+            <div class="pf" style="font-size:0.75rem; color:#fbbf24; margin-bottom:8px;">🎤 MODO DRAFT 10/N</div>
+            <div id="draft-hint" style="margin-bottom:10px; font-size:1.05rem;">Elige tus artistas:</div>
+            <div style="display:flex; gap:6px;">
+                <input id="draft-input" type="text" placeholder="Ej. Luis Miguel" style="flex:1; font-size:1rem;">
+                <button class="btn-blue" id="btn-draft-add" style="padding:10px;">+</button>
+            </div>
+            <div class="draft-chips" id="draft-chips"></div>
+            <button class="btn-green" id="btn-draft-send" style="width:100%; margin-top:8px;">✔ ENVIAR MIS ARTISTAS</button>
+        </div>
+
+        <!-- Caja de turno activo (colocar en timeline) -->
+        <div id="turn-box" style="display:none; flex-direction:column; gap:8px; flex:1;">
+            <div class="box" style="padding:10px; border-color:#fbbf24;">
+                <strong class="pf" style="font-size:0.7rem; color:#fbbf24;">🎧 ¿EN QUÉ AÑO SALIÓ?</strong>
+                <div style="font-size:0.95rem; color:#cbd5e1; margin-top:4px;">Toca el hueco correcto en tu línea del tiempo:</div>
+            </div>
+            <div class="token-actions" id="token-actions">
+                <button class="btn-blue" id="btn-skip-song">⭐ CAMBIAR CANCIÓN (1⭐)</button>
+                <button class="btn-gold" id="btn-buy-card">⭐ COMPRAR CARTA (3⭐)</button>
+            </div>
+            <div class="timeline-wrap" id="timeline-slots"></div>
+        </div>
+
+        <!-- Vista pasiva de tu timeline mientras esperas -->
+        <div id="passive-tl-wrap" style="display:none; flex-direction:column; gap:6px;">
+            <div class="pf" style="font-size:0.65rem; color:#93c5fd; margin-top:4px;">TU LÍNEA DEL TIEMPO:</div>
+            <div class="timeline-wrap" id="passive-timeline"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/mqtt@5.15.2/dist/mqtt.min.js"></script>
+    <script>
+        const BROKER_URL = 'wss://broker.emqx.io:8084/mqtt';
+        const clientId = 'h_' + Math.random().toString(36).slice(2, 10);
+
+        const setupScreen = document.getElementById('setup-screen');
+        const playScreen = document.getElementById('play-screen');
+        const statusMsg = document.getElementById('status-msg');
+        const nameInput = document.getElementById('name-input');
+        const roomInput = document.getElementById('room-input');
+        const btnConnect = document.getElementById('btn-connect');
+
+        const statusBox = document.getElementById('status-box');
+        const statusSub = document.getElementById('status-sub');
+        const draftBox = document.getElementById('draft-box');
+        const turnBox = document.getElementById('turn-box');
+        const passiveWrap = document.getElementById('passive-tl-wrap');
+
+        let client = null;
+        let currentCode = '';
+        let playerName = '';
+        let joined = false;
+        let joinInterval = null;
+        let timeoutTimer = null;
+
+        let myTimeline = [];
+        let myTokens = 2;
+        let currentRoundId = 0;
+        let hasPlacedThisRound = false;
+        let draftLimit = 2;
+        let draftArtists = [];
+        let draftLocked = false;
+
+        function topicHost() { return `hitster26/${currentCode}/to-host`; }
+        function topicMe() { return `hitster26/${currentCode}/to-ctrl/${clientId}`; }
+        function topicAll() { return `hitster26/${currentCode}/to-all`; }
+
+        function cleanupTimers() {
+            if (joinInterval) clearInterval(joinInterval);
+            if (timeoutTimer) clearTimeout(timeoutTimer);
+        }
+
+        function connectToRoom() {
+            playerName = nameInput.value.trim() || 'PLAYER';
+            const code = roomInput.value.trim();
+            if (code.length < 4) { statusMsg.textContent = 'Ingresa el código de 4 dígitos.'; return; }
+
+            currentCode = code;
+            joined = false;
+            cleanupTimers();
+            if (client) client.end(true);
+
+            btnConnect.disabled = true;
+            statusMsg.textContent = 'Conectando con la tablet...';
+
+            client = mqtt.connect(BROKER_URL, {
+                clientId: 'hs_' + clientId, clean: true, connectTimeout: 6000,
+                will: { topic: topicHost(), payload: JSON.stringify({ type: 'leave', clientId }), qos: 0, retain: false }
+            });
+
+            client.on('connect', () => {
+                statusMsg.textContent = `Buscando sala ${currentCode}...`;
+                client.subscribe([topicMe(), topicAll()], () => {
+                    const sendJoin = () => {
+                        if (!joined && client.connected) {
+                            client.publish(topicHost(), JSON.stringify({ type: 'join', clientId, name: playerName }));
+                        }
+                    };
+                    sendJoin();
+                    joinInterval = setInterval(sendJoin, 1500);
+                    timeoutTimer = setTimeout(() => {
+                        if (!joined) {
+                            cleanupTimers(); client.end(true);
+                            statusMsg.textContent = 'Sala no encontrada. Revisa el código.';
+                            btnConnect.disabled = false;
+                        }
+                    }, 8000);
+                });
+            });
+
+            client.on('message', (topic, payload) => {
+                let data;
+                try { data = JSON.parse(payload.toString()); } catch (e) { return; }
+
+                if (data.type === 'init') {
+                    joined = true;
+                    cleanupTimers();
+                    setupScreen.style.display = 'none';
+                    playScreen.style.display = 'flex';
+                    document.getElementById('p-name').textContent = data.name.toUpperCase();
+                    document.getElementById('p-name').style.color = data.color;
+                    myTimeline = data.timeline || [];
+                    myTokens = data.tokens ?? 2;
+                    updateHeader();
+                    renderPassiveTimeline();
+                    if (data.draftActive) showDraftUI(data.draftMax || 2);
+                } else if (data.type === 'draft-config') {
+                    if (data.active) {
+                        showDraftUI(data.maxPerPlayer);
+                    } else {
+                        draftBox.style.display = 'none';
+                        statusBox.style.display = 'block';
+                    }
+                } else if (data.type === 'sync-state') {
+                    myTimeline = data.timeline || [];
+                    myTokens = data.tokens ?? myTokens;
+                    updateHeader();
+                    renderPassiveTimeline();
+                } else if (data.type === 'round-start') {
+                    currentRoundId = data.roundId;
+                    hasPlacedThisRound = false;
+                    draftBox.style.display = 'none';
+                    myTimeline = data.timeline || myTimeline;
+                    myTokens = data.tokens ?? myTokens;
+                    updateHeader();
+
+                    const isMyTurn = data.mode === 'fiesta' || data.activeId === clientId;
+                    if (isMyTurn) {
+                        statusBox.style.display = 'none';
+                        passiveWrap.style.display = 'none';
+                        turnBox.style.display = 'flex';
+                        // Ocultar acciones de ficha en modo fiesta para evitar confusión
+                        document.getElementById('token-actions').style.display = data.mode === 'fiesta' ? 'none' : 'flex';
+                        document.getElementById('btn-skip-song').disabled = myTokens < 1;
+                        document.getElementById('btn-buy-card').disabled = myTokens < 3;
+                        renderInteractiveSlots();
+                    } else {
+                        turnBox.style.display = 'none';
+                        statusBox.style.display = 'block';
+                        statusBox.style.borderColor = '#38bdf8';
+                        statusBox.innerHTML = `<div style="font-size:1.2rem;">🎧 TURNO DE <span style="color:#fbbf24;">${data.activeName}</span></div><div style="color:#93c5fd; margin-top:6px;">¡Escucha la canción y opina!</div>`;
+                        renderPassiveTimeline();
+                    }
+                } else if (data.type === 'round-result') {
+                    turnBox.style.display = 'none';
+                    statusBox.style.display = 'block';
+                    myTimeline = data.timeline || myTimeline;
+                    myTokens = data.tokens ?? myTokens;
+                    updateHeader();
+                    renderPassiveTimeline();
+
+                    if (data.participated) {
+                        statusBox.style.borderColor = data.correct ? '#4ade80' : '#f87171';
+                        statusBox.innerHTML = data.correct
+                            ? `<div style="font-size:1.8rem;">🪙</div><strong class="pf" style="color:#4ade80; font-size:0.85rem;">¡ACERTASTE! (${data.year})</strong><div style="margin-top:6px;">+1 Carta en tu línea del tiempo</div>`
+                            : `<div style="font-size:1.8rem;">💥</div><strong class="pf" style="color:#f87171; font-size:0.85rem;">¡FALLASTE! Era ${data.year}</strong><div style="margin-top:6px; color:#cbd5e1;">${data.title} - ${data.artist}</div>`;
+                    } else {
+                        statusBox.style.borderColor = '#fbbf24';
+                        statusBox.innerHTML = `<div style="font-size:1.15rem;">💿 Era del año <strong style="color:#fbbf24;">${data.year}</strong></div><div style="margin-top:4px; color:#cbd5e1;">${data.title} - ${data.artist}</div>`;
+                    }
+                } else if (data.type === 'gameover') {
+                    turnBox.style.display = 'none';
+                    draftBox.style.display = 'none';
+                    statusBox.style.display = 'block';
+                    statusBox.style.borderColor = '#fbbf24';
+                    statusBox.innerHTML = `<div style="font-size:2rem;">🏆</div><strong class="pf" style="color:#fbbf24; font-size:0.9rem;">¡FIN DEL JUEGO!</strong><div style="margin-top:8px;">Ganador: <strong>${data.winnerName}</strong></div>`;
+                } else if (data.type === 'back-lobby') {
+                    turnBox.style.display = 'none';
+                    passiveWrap.style.display = 'none';
+                    statusBox.style.display = 'block';
+                    statusBox.style.borderColor = '#38bdf8';
+                    statusBox.innerHTML = `<div style="font-size:1.2rem; font-weight:bold;">🎮 EN EL MENÚ</div><div style="color:#93c5fd; margin-top:6px;">Mira la tablet para la siguiente partida...</div>`;
+                } else if (data.type === 'rejoin') {
+                    client.publish(topicHost(), JSON.stringify({ type: 'join', clientId, name: playerName }));
+                }
+            });
+
+            client.on('error', () => {
+                cleanupTimers(); statusMsg.textContent = 'Error de conexión.'; btnConnect.disabled = false;
+            });
+        }
+
+        function updateHeader() {
+            document.getElementById('p-cards').textContent = myTimeline.length;
+            document.getElementById('p-tokens').textContent = myTokens;
+        }
+
+        function createCardEl(c) {
+            const div = document.createElement('div');
+            div.className = 'tl-card';
+            div.innerHTML = `<div class="tl-year">${c.year}</div><div class="tl-info"><div class="tl-title">${c.title}</div><div class="tl-artist">${c.artist}</div></div>`;
+            return div;
+        }
+
+        function renderPassiveTimeline() {
+            const container = document.getElementById('passive-timeline');
+            container.innerHTML = '';
+            if (myTimeline.length === 0) { passiveWrap.style.display = 'none'; return; }
+            passiveWrap.style.display = 'flex';
+            myTimeline.forEach(c => container.appendChild(createCardEl(c)));
+        }
+
+        function renderInteractiveSlots() {
+            const wrap = document.getElementById('timeline-slots');
+            wrap.innerHTML = '';
+
+            for (let i = 0; i <= myTimeline.length; i++) {
+                const slotBtn = document.createElement('button');
+                slotBtn.className = 'slot-btn';
+                if (myTimeline.length === 0) {
+                    slotBtn.textContent = '➕ COLOCAR AQUÍ';
+                } else if (i === 0) {
+                    slotBtn.textContent = `⬆️ ANTES DE ${myTimeline[0].year}`;
+                } else if (i === myTimeline.length) {
+                    slotBtn.textContent = `⬇️ DESPUÉS DE ${myTimeline[i - 1].year}`;
+                } else {
+                    slotBtn.textContent = `➕ ENTRE ${myTimeline[i - 1].year} Y ${myTimeline[i].year}`;
+                }
+                slotBtn.onclick = () => placeCardAt(i);
+                wrap.appendChild(slotBtn);
+
+                if (i < myTimeline.length) {
+                    wrap.appendChild(createCardEl(myTimeline[i]));
+                }
+            }
+        }
+
+        function placeCardAt(slotIdx) {
+            if (hasPlacedThisRound || !client || !client.connected) return;
+            hasPlacedThisRound = true;
+            client.publish(topicHost(), JSON.stringify({
+                type: 'place', clientId, roundId: currentRoundId, slotIdx
+            }));
+            turnBox.style.display = 'none';
+            statusBox.style.display = 'block';
+            statusBox.style.borderColor = '#fbbf24';
+            statusBox.innerHTML = `<div style="font-size:1.3rem;">🔒 CARTA COLOCADA</div><div style="color:#93c5fd; margin-top:6px;">Mira la tablet para ver el año...</div>`;
+        }
+
+        document.getElementById('btn-skip-song').onclick = () => {
+            if (myTokens < 1 || hasPlacedThisRound) return;
+            client.publish(topicHost(), JSON.stringify({ type: 'use-token', clientId, roundId: currentRoundId, action: 'skip' }));
+        };
+        document.getElementById('btn-buy-card').onclick = () => {
+            if (myTokens < 3 || hasPlacedThisRound) return;
+            hasPlacedThisRound = true;
+            client.publish(topicHost(), JSON.stringify({ type: 'use-token', clientId, roundId: currentRoundId, action: 'buy' }));
+        };
+
+        // Draft 10/n
+        function showDraftUI(maxPerPlayer) {
+            draftLimit = maxPerPlayer;
+            draftLocked = false;
+            draftArtists = draftArtists.slice(0, draftLimit);
+            statusBox.style.display = 'none';
+            turnBox.style.display = 'none';
+            draftBox.style.display = 'block';
+            document.getElementById('draft-hint').textContent = `Elige hasta ${draftLimit} artista(s) (10 ÷ jugadores):`;
+            document.getElementById('btn-draft-send').disabled = false;
+            renderDraftChips();
+        }
+
+        function renderDraftChips() {
+            const box = document.getElementById('draft-chips');
+            box.innerHTML = '';
+            draftArtists.forEach((a, idx) => {
+                const el = document.createElement('div');
+                el.className = 'draft-chip';
+                el.innerHTML = `<span>${a}</span>`;
+                if (!draftLocked) {
+                    const del = document.createElement('span');
+                    del.textContent = '✕'; del.style.cursor = 'pointer'; del.style.color = '#fde047';
+                    del.onclick = () => { draftArtists.splice(idx, 1); renderDraftChips(); };
+                    el.appendChild(del);
+                }
+                box.appendChild(el);
+            });
+            document.getElementById('btn-draft-add').disabled = draftLocked || draftArtists.length >= draftLimit;
+        }
+
+        document.getElementById('btn-draft-add').onclick = () => {
+            const inp = document.getElementById('draft-input');
+            const val = inp.value.trim();
+            if (!val || draftArtists.length >= draftLimit) return;
+            if (!draftArtists.some(x => x.toLowerCase() === val.toLowerCase())) {
+                draftArtists.push(val);
+            }
+            inp.value = '';
+            renderDraftChips();
+        };
+
+        document.getElementById('btn-draft-send').onclick = () => {
+            if (draftArtists.length === 0) return;
+            draftLocked = true;
+            document.getElementById('btn-draft-send').disabled = true;
+            renderDraftChips();
+            client.publish(topicHost(), JSON.stringify({
+                type: 'draft-picks', clientId, artists: draftArtists
+            }));
+            draftBox.style.display = 'none';
+            statusBox.style.display = 'block';
+            statusBox.innerHTML = `✔ <strong>ARTISTAS ENVIADOS</strong><div style="color:#93c5fd; margin-top:6px;">${draftArtists.join(', ')}</div>`;
+        };
+
+        btnConnect.addEventListener('click', connectToRoom);
+        const params = new URLSearchParams(window.location.search);
+        if (params.has('room')) {
+            roomInput.value = params.get('room');
+            nameInput.focus();
+        }
+    </script>
+</body>
+</html>
