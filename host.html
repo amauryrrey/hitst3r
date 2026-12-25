@@ -278,8 +278,7 @@
 
         const BAD_ALBUMS = /greatest hits|best of|éxitos|exitos|collection|colección|antología|antologia|essential|remaster|anniversary|aniversario|en vivo|live|tribute|karaoke|recopilación|hits/i;
         const COLORS = ['#FF6B6B', '#4ECDC4', '#FFE66D', '#A78BFA', '#FF9F1C', '#F472B6', '#60A5FA', '#34D399'];
-        const BROKER_URL = 'wss://broker.emqx.io:8084/mqtt';
-
+        const BROKER_URL = 'wss://broker.hivemq.com:8884/mqtt';
         const roomCode = Math.floor(1000 + Math.random() * 9000).toString();
         document.getElementById('room-code-text').textContent = roomCode;
         document.getElementById('modal-code').textContent = roomCode;
