@@ -29,7 +29,7 @@
         }
         button {
             border: 3px solid #fff; padding: 10px 14px;
-            font-family: 'Press Start 2P', monospace; font-size: 0.68rem; line-height: 1.4;
+            font-family: 'Press Start 2P', monospace; font-size: 0.65rem; line-height: 1.4;
             cursor: pointer; color: white; box-shadow: 0 4px 0 #000;
         }
         button:active { transform: translateY(3px); box-shadow: 0 1px 0 #000; }
@@ -38,6 +38,7 @@
         .btn-green { background: #16a34a; border-color: #bbf7d0; }
         .btn-blue { background: #2563eb; border-color: #93c5fd; }
         .btn-gold { background: #eab308; color: #090d1f; border-color: #fef08a; }
+        .btn-purple { background: #7c3aed; border-color: #ddd6fe; }
 
         .container { width: 100%; max-width: 1040px; flex: 1; display: flex; flex-direction: column; }
 
@@ -68,15 +69,19 @@
             padding: 6px 10px; font-family: 'Pixelify Sans', sans-serif; font-size: 0.95rem;
         }
         .genre-chip.added { background: #16a34a; border-color: #bbf7d0; }
-        .verified-toggle {
-            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        .verified-box {
+            display: flex; flex-direction: column; gap: 8px;
             background: #090d1f; border: 3px solid #fbbf24; padding: 10px 12px;
         }
+        .verified-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+        .json-tools { display: flex; gap: 6px; flex-wrap: wrap; }
+        .json-tools button { padding: 7px 9px; font-size: 0.56rem; flex: 1; min-width: 120px; }
         input[type="text"], select {
             padding: 9px; border: 3px solid #38bdf8; background: #090d1f;
             color: white; font-family: 'Pixelify Sans', sans-serif; font-size: 1rem; font-weight: bold;
         }
 
+        /* Pantalla del Juez */
         #game-view {
             display: none; flex-direction: column; align-items: center;
             justify-content: center; flex: 1; gap: 14px; text-align: center;
@@ -115,6 +120,7 @@
     </div>
 
     <div class="container">
+        <!-- LOBBY -->
         <div id="lobby-view">
             <div class="panel" style="align-items:center; text-align:center;">
                 <h3 class="pf" style="margin:0; font-size:0.8rem; color:#fbbf24;">📱 ESCANEA PARA JUGAR</h3>
@@ -147,13 +153,23 @@
 
                 <div id="music-config-box" style="display:flex; flex-direction:column; gap:10px;">
                     <h3 class="pf" style="margin:4px 0 0; font-size:0.78rem; color:#fbbf24;">2. MÚSICA Y AÑOS</h3>
-                    <div class="verified-toggle">
-                        <div>
-                            <strong style="color:#fbbf24;">⭐ Éxitos con año 100% verificado</strong><br>
-                            <small style="color:#94a3b8;">Clásicos reales (1968–2023). Desactívalo para usar solo búsquedas.</small>
+
+                    <div class="verified-box">
+                        <div class="verified-row">
+                            <div>
+                                <strong style="color:#fbbf24;">⭐ Éxitos Verificados (<span id="verified-count">0</span>)</strong><br>
+                                <small id="verified-source-msg" style="color:#94a3b8;">Años reales. Puedes importar JSON/CSV o cargar packs.</small>
+                            </div>
+                            <button id="btn-toggle-verified" class="btn-green" style="font-size:0.65rem; min-width:110px;">ACTIVADO</button>
                         </div>
-                        <button id="btn-toggle-verified" class="btn-green" style="font-size:0.65rem; min-width:110px;">ACTIVADO</button>
+                        <div class="json-tools">
+                            <button class="btn-purple" id="btn-load-packs">☁️ CARGAR +1,000 ÉXITOS</button>
+                            <button class="btn-blue" id="btn-import-file">📂 IMPORTAR JSON/CSV</button>
+                            <button class="btn-gold" id="btn-export-json">💾 GUARDAR hits.json</button>
+                            <input type="file" id="file-input" accept=".json,.csv" style="display:none;">
+                        </div>
                     </div>
+
                     <div class="chips-grid" id="preset-chips"></div>
                     <div style="display:flex; gap:8px;">
                         <input id="custom-search" type="text" placeholder="Agregar artista o género (ej. Soda Stereo)..." style="flex:1;">
@@ -162,7 +178,7 @@
                 </div>
 
                 <div style="display:flex; justify-content:space-between; align-items:center; background:#090d1f; padding:8px 12px; border:2px solid #38bdf8;">
-                    <span>Canciones en el mazo: <strong id="pool-count" style="color:#4ade80; font-size:1.15rem;">0</strong></span>
+                    <span>Mazo total: <strong id="pool-count" style="color:#4ade80; font-size:1.15rem;">0</strong></span>
                     <div style="display:flex; gap:8px; align-items:center;">
                         <select id="win-target">
                             <option value="6">Meta: 6 cartas</option>
@@ -178,6 +194,7 @@
             </div>
         </div>
 
+        <!-- PANTALLA DEL JUEZ -->
         <div id="game-view">
             <div class="pf" id="turn-banner" style="font-size:0.95rem; color:#fbbf24; line-height:1.5;">TURNO DE PLAYER</div>
             <div id="round-sub" style="font-size:1.1rem; color:#93c5fd;">Solo el Juez ve esta tarjeta</div>
@@ -210,8 +227,6 @@
                 </div>
 
                 <div id="judge-status-text" style="font-size:1.1rem; font-weight:bold; color:#93c5fd;"></div>
-                <div id="hitster-claims-log" style="font-size:1rem; color:#fbbf24;"></div>
-                <button class="btn-gold" id="btn-reveal-year" style="display:none; width:100%; padding:14px;">👁️ REVELAR AÑO</button>
             </div>
 
             <div class="lb-list" id="lb-list"></div>
@@ -227,43 +242,21 @@
     <script src="https://cdn.jsdelivr.net/npm/mqtt@5.15.2/dist/mqtt.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
     <script>
-        const VERIFIED_HITS = [
-            { title: 'Hey Jude', artist: 'The Beatles', year: 1968, verified: true },
-            { title: 'El Triste', artist: 'José José', year: 1970, verified: true },
-            { title: 'Bohemian Rhapsody', artist: 'Queen', year: 1975, verified: true },
-            { title: 'Dancing Queen', artist: 'ABBA', year: 1976, verified: true },
-            { title: "Stayin' Alive", artist: 'Bee Gees', year: 1977, verified: true },
-            { title: 'Thriller', artist: 'Michael Jackson', year: 1982, verified: true },
-            { title: 'Querida', artist: 'Juan Gabriel', year: 1984, verified: true },
-            { title: "Livin' on a Prayer", artist: 'Bon Jovi', year: 1986, verified: true },
-            { title: "Sweet Child o' Mine", artist: "Guns N' Roses", year: 1987, verified: true },
-            { title: 'Ahora Te Puedes Marchar', artist: 'Luis Miguel', year: 1987, verified: true },
-            { title: 'La Negra Tomasa', artist: 'Caifanes', year: 1988, verified: true },
-            { title: 'La Incondicional', artist: 'Luis Miguel', year: 1989, verified: true },
-            { title: 'De Música Ligera', artist: 'Soda Stereo', year: 1990, verified: true },
-            { title: 'Rayando el Sol', artist: 'Maná', year: 1990, verified: true },
-            { title: 'Smells Like Teen Spirit', artist: 'Nirvana', year: 1991, verified: true },
-            { title: 'Como la Flor', artist: 'Selena', year: 1992, verified: true },
-            { title: 'I Will Always Love You', artist: 'Whitney Houston', year: 1992, verified: true },
-            { title: 'Amor Prohibido', artist: 'Selena', year: 1994, verified: true },
-            { title: 'Estoy Aquí', artist: 'Shakira', year: 1995, verified: true },
-            { title: 'Cómo Te Voy a Olvidar', artist: 'Los Ángeles Azules', year: 1996, verified: true },
-            { title: '...Baby One More Time', artist: 'Britney Spears', year: 1998, verified: true },
-            { title: 'I Want It That Way', artist: 'Backstreet Boys', year: 1999, verified: true },
-            { title: 'Eres', artist: 'Café Tacvba', year: 2003, verified: true },
-            { title: 'Gasolina', artist: 'Daddy Yankee', year: 2004, verified: true },
-            { title: "Hips Don't Lie", artist: 'Shakira', year: 2006, verified: true },
-            { title: 'Viva la Vida', artist: 'Coldplay', year: 2008, verified: true },
-            { title: 'Bad Romance', artist: 'Lady Gaga', year: 2009, verified: true },
-            { title: 'Rolling in the Deep', artist: 'Adele', year: 2010, verified: true },
-            { title: 'Get Lucky', artist: 'Daft Punk', year: 2013, verified: true },
-            { title: 'Uptown Funk', artist: 'Mark Ronson', year: 2014, verified: true },
-            { title: 'Hasta la Raíz', artist: 'Natalia Lafourcade', year: 2015, verified: true },
-            { title: 'Despacito', artist: 'Luis Fonsi', year: 2017, verified: true },
-            { title: 'Blinding Lights', artist: 'The Weeknd', year: 2019, verified: true },
-            { title: 'Tití Me Preguntó', artist: 'Bad Bunny', year: 2022, verified: true },
-            { title: 'Flowers', artist: 'Miley Cyrus', year: 2023, verified: true },
-            { title: 'Ella Baila Sola', artist: 'Peso Pluma', year: 2023, verified: true }
+        const FALLBACK_HITS = [
+            { title: 'Hey Jude', artist: 'The Beatles', year: 1968 },
+            { title: 'El Triste', artist: 'José José', year: 1970 },
+            { title: 'Bohemian Rhapsody', artist: 'Queen', year: 1975 },
+            { title: 'Thriller', artist: 'Michael Jackson', year: 1982 },
+            { title: 'Querida', artist: 'Juan Gabriel', year: 1984 },
+            { title: 'La Incondicional', artist: 'Luis Miguel', year: 1989 },
+            { title: 'De Música Ligera', artist: 'Soda Stereo', year: 1990 },
+            { title: 'Como la Flor', artist: 'Selena', year: 1992 },
+            { title: 'Cómo Te Voy a Olvidar', artist: 'Los Ángeles Azules', year: 1996 },
+            { title: 'Eres', artist: 'Café Tacvba', year: 2003 },
+            { title: 'Gasolina', artist: 'Daddy Yankee', year: 2004 },
+            { title: 'Despacito', artist: 'Luis Fonsi', year: 2017 },
+            { title: 'Blinding Lights', artist: 'The Weeknd', year: 2019 },
+            { title: 'Tití Me Preguntó', artist: 'Bad Bunny', year: 2022 }
         ];
 
         const PRESETS = [
@@ -278,7 +271,8 @@
 
         const BAD_ALBUMS = /greatest hits|best of|éxitos|exitos|collection|colección|antología|antologia|essential|remaster|anniversary|aniversario|en vivo|live|tribute|karaoke|recopilación|hits/i;
         const COLORS = ['#FF6B6B', '#4ECDC4', '#FFE66D', '#A78BFA', '#FF9F1C', '#F472B6', '#60A5FA', '#34D399'];
-        const BROKER_URL = 'wss://broker.hivemq.com:8884/mqtt';
+        const BROKER_URL = 'wss://broker.emqx.io:8084/mqtt';
+
         const roomCode = Math.floor(1000 + Math.random() * 9000).toString();
         document.getElementById('room-code-text').textContent = roomCode;
         document.getElementById('modal-code').textContent = roomCode;
@@ -289,6 +283,7 @@
         const players = new Map();
         let selectedMode = 'clasico';
         let verifiedEnabled = true;
+        let verifiedSongs = [];
         let customSongs = [];
         let draftSongs = [];
         let deck = [];
@@ -297,16 +292,161 @@
         let turnIdx = 0;
         let activeSong = null;
         let activeModePlay = 'clasico';
-        let roundState = 'lobby'; // lobby | loading | listening | buzzed | placing | hitster-window | reveal | gameover
+        let roundState = 'lobby';
         let currentPlacingId = null;
-        let activePlacement = null; // { playerId, slotIdx }
-        let hitsterClaims = []; // [{ challengerId, slotIdx }]
         let winTarget = 8;
         let secretHidden = false;
 
         const audio = document.getElementById('player-audio');
         const lobbyMsg = document.getElementById('lobby-msg');
 
+        // ====== MANEJO DE HITS.JSON / IMPORTACIÓN / EXPORTACIÓN ======
+        function addVerifiedItems(rawList, replace = false) {
+            if (replace) verifiedSongs = [];
+            const seen = new Set(verifiedSongs.map(s => (s.title + '|' + s.artist).toLowerCase()));
+            let added = 0;
+            rawList.forEach(item => {
+                const title = String(item.title || item.trackName || item.cancion || '').trim();
+                const artist = String(item.artist || item.artistName || item.artista || '').trim();
+                const yearMatch = String(item.year || item.anio || item.releaseDate || '').match(/\b(19\d{2}|20\d{2})\b/);
+                const year = yearMatch ? parseInt(yearMatch[1], 10) : NaN;
+                if (!title || !artist || isNaN(year)) return;
+                const k = (title + '|' + artist).toLowerCase();
+                if (!seen.has(k)) {
+                    seen.add(k);
+                    verifiedSongs.push({ title, artist, year, verified: true });
+                    added++;
+                }
+            });
+            document.getElementById('verified-count').textContent = verifiedSongs.length;
+            updatePoolCount();
+            return added;
+        }
+
+        // Auto-cargar ./hits.json si existe en el repositorio
+        (async function autoLoadHitsJson() {
+            try {
+                const res = await fetch('./hits.json');
+                if (!res.ok) throw new Error('No hits.json');
+                const json = await res.json();
+                const arr = Array.isArray(json) ? json : (json.songs || []);
+                const n = addVerifiedItems(arr, true);
+                if (n > 0) {
+                    document.getElementById('verified-source-msg').textContent = `Cargado automáticamente desde hits.json (${n} canciones).`;
+                    return;
+                }
+            } catch (e) {}
+            addVerifiedItems(FALLBACK_HITS, true);
+            document.getElementById('verified-source-msg').textContent = 'Sin hits.json aún. Usa "☁️ Cargar +1,000" o importa un archivo.';
+        })();
+
+        // Cargar +1,000 éxitos curados desde repositorio público open-source
+        document.getElementById('btn-load-packs').onclick = async () => {
+            const btn = document.getElementById('btn-load-packs');
+            btn.disabled = true;
+            lobbyMsg.textContent = 'Buscando packs públicos verificados en GitHub...';
+            try {
+                const treeRes = await fetch('https://api.github.com/repos/mholzi/beatify/git/trees/HEAD?recursive=1');
+                if (!treeRes.ok) throw new Error('GitHub limit');
+                const treeData = await treeRes.json();
+                const allJson = (treeData.tree || [])
+                    .map(f => f.path)
+                    .filter(p => p.includes('playlists/') && p.endsWith('.json') && !/\/user\//.test(p));
+
+                const preferred = allJson.filter(p =>
+                    /espanol|70s-hits|80s-hits|90s-hits|2000s|2010s|rock/i.test(p) &&
+                    !/schlager|deutsch|french|francais|dutch|nederland|finnish|swiss|brasil|ital/i.test(p)
+                ).slice(0, 7);
+
+                const toLoad = preferred.length ? preferred : allJson.slice(0, 6);
+                let totalAdded = 0;
+
+                for (const path of toLoad) {
+                    const r = await fetch(`https://raw.githubusercontent.com/mholzi/beatify/HEAD/${path}`);
+                    if (!r.ok) continue;
+                    const json = await r.json();
+                    const list = Array.isArray(json) ? json : (json.songs || []);
+                    totalAdded += addVerifiedItems(list, false);
+                    lobbyMsg.textContent = `Descargando... (${verifiedSongs.length} canciones)`;
+                }
+
+                verifiedEnabled = true;
+                btnVerified.textContent = 'ACTIVADO';
+                btnVerified.className = 'btn-green';
+                document.getElementById('verified-source-msg').textContent = `${verifiedSongs.length} éxitos listos (puedes guardar hits.json).`;
+                lobbyMsg.textContent = `¡Listo! +${totalAdded} éxitos cargados (${verifiedSongs.length} en total).`;
+            } catch (e) {
+                lobbyMsg.textContent = 'No se pudo descargar automático ahora. Usa "📂 Importar JSON/CSV".';
+            }
+            btn.disabled = false;
+        };
+
+        // Importar archivo local JSON o CSV (Exportify / Hitster)
+        function parseCSV(text) {
+            const lines = text.split(/\r?\n/).filter(l => l.trim());
+            if (lines.length < 2) return [];
+            const splitRow = (line) => {
+                const res = []; let cur = '', inQ = false;
+                for (let i = 0; i < line.length; i++) {
+                    const ch = line[i];
+                    if (ch === '"') { inQ = !inQ; }
+                    else if (ch === ',' && !inQ) { res.push(cur.trim()); cur = ''; }
+                    else cur += ch;
+                }
+                res.push(cur.trim());
+                return res;
+            };
+            const headers = splitRow(lines[0]).map(h => h.toLowerCase());
+            const idxTitle = headers.findIndex(h => /track name|title|cancion|canción|song/.test(h));
+            const idxArtist = headers.findIndex(h => /artist|artista/.test(h));
+            const idxYear = headers.findIndex(h => /year|año|anio|release date|date/.test(h));
+            if (idxTitle === -1 || idxArtist === -1 || idxYear === -1) return [];
+
+            return lines.slice(1).map(line => {
+                const cols = splitRow(line);
+                return { title: cols[idxTitle], artist: cols[idxArtist], year: cols[idxYear] };
+            });
+        }
+
+        document.getElementById('btn-import-file').onclick = () => document.getElementById('file-input').click();
+        document.getElementById('file-input').onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const txt = reader.result;
+                    let list = [];
+                    if (file.name.toLowerCase().endsWith('.csv')) {
+                        list = parseCSV(txt);
+                    } else {
+                        const parsed = JSON.parse(txt);
+                        list = Array.isArray(parsed) ? parsed : (parsed.songs || []);
+                    }
+                    const added = addVerifiedItems(list, false);
+                    document.getElementById('verified-source-msg').textContent = `Importado ${file.name} (${verifiedSongs.length} en total).`;
+                    lobbyMsg.textContent = added > 0 ? `+${added} canciones importadas de ${file.name}.` : 'No se encontraron canciones válidas nuevas.';
+                } catch (err) {
+                    lobbyMsg.textContent = 'Error leyendo el archivo JSON/CSV.';
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        };
+
+        // Exportar a hits.json limpio
+        document.getElementById('btn-export-json').onclick = () => {
+            const data = verifiedSongs.map(s => ({ title: s.title, artist: s.artist, year: s.year }));
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'hits.json';
+            a.click();
+            URL.revokeObjectURL(a.href);
+            lobbyMsg.textContent = `Descargado hits.json (${data.length} canciones). ¡Súbelo a tu repo en GitHub!`;
+        };
+
+        // ====== SONIDOS 8-BIT & MQTT ======
         function play8BitSfx(type) {
             try {
                 const ac = new (window.AudioContext || window.webkitAudioContext)();
@@ -352,7 +492,7 @@
                     players.set(cid, {
                         id: cid, name: (data.name || 'PLAYER').slice(0, 14),
                         color: COLORS[players.size % COLORS.length],
-                        timeline: [], tokens: 1, draftArtists: []
+                        timeline: [], tokens: 2, draftArtists: []
                     });
                     renderPlayersLobby();
                     if (selectedMode === 'draft') broadcastDraftConfig();
@@ -377,50 +517,22 @@
                 currentPlacingId = p.id;
                 audio.pause();
                 play8BitSfx('buzz');
-
                 client.publish(`hitster26/${roomCode}/to-all`, JSON.stringify({
                     type: 'buzz-locked', roundId, buzzerId: p.id, buzzerName: p.name
                 }));
-
                 document.getElementById('judge-decision-box').style.display = 'flex';
                 document.getElementById('judge-prompt').textContent = `🙋 ¡${p.name.toUpperCase()} TOCÓ EL TIMBRE! ¿Adivinó título o artista?`;
                 document.getElementById('judge-status-text').textContent = '';
             } else if (data.type === 'place') {
                 if (roundState !== 'placing' || data.roundId !== roundId || data.clientId !== currentPlacingId) return;
-                openHitsterWindow(data.clientId, data.slotIdx);
-            } else if (data.type === 'hitster-claim') {
-                if (roundState !== 'hitster-window' || data.roundId !== roundId) return;
-                const challenger = players.get(data.clientId);
-                if (!challenger || challenger.id === activePlacement.playerId || challenger.tokens < 1) return;
-                if (hitsterClaims.some(c => c.challengerId === challenger.id)) return;
-                const taken = [activePlacement.slotIdx, ...hitsterClaims.map(c => c.slotIdx)];
-                if (taken.includes(data.slotIdx)) return;
-
-                challenger.tokens -= 1;
-                hitsterClaims.push({ challengerId: challenger.id, slotIdx: data.slotIdx });
-                syncPlayer(challenger);
-                play8BitSfx('buzz');
-
-                const updatedTaken = [activePlacement.slotIdx, ...hitsterClaims.map(c => c.slotIdx)];
-                client.publish(`hitster26/${roomCode}/to-all`, JSON.stringify({
-                    type: 'hitster-slots-update', roundId, takenSlots: updatedTaken
-                }));
-
-                const names = hitsterClaims.map(c => players.get(c.challengerId)?.name).filter(Boolean);
-                document.getElementById('hitster-claims-log').textContent = `🚨 ¡HITSTER de: ${names.join(', ')}!`;
-                renderScoreboard();
+                resolvePlacement(data.clientId, data.slotIdx, false);
             } else if (data.type === 'use-token') {
                 const p = players.get(data.clientId);
                 if (!p || roundState !== 'listening' || data.roundId !== roundId || data.clientId !== currentPlacingId) return;
                 if (data.action === 'skip' && p.tokens >= 1) {
-                    p.tokens -= 1;
-                    syncPlayer(p);
-                    startRound(false);
+                    p.tokens -= 1; syncPlayer(p); startRound(false);
                 } else if (data.action === 'buy' && p.tokens >= 3) {
-                    p.tokens -= 3;
-                    activePlacement = { playerId: p.id, slotIdx: -99 };
-                    hitsterClaims = [];
-                    revealPlacement(true);
+                    p.tokens -= 3; resolvePlacement(p.id, -99, true);
                 }
             } else if (data.type === 'leave') {
                 players.delete(data.clientId);
@@ -546,7 +658,7 @@
         function getActivePool() {
             if (selectedMode === 'draft') return [...draftSongs];
             const map = new Map();
-            if (verifiedEnabled) VERIFIED_HITS.forEach(s => map.set((s.title + '|' + s.artist).toLowerCase(), { ...s }));
+            if (verifiedEnabled) verifiedSongs.forEach(s => map.set((s.title + '|' + s.artist).toLowerCase(), { ...s }));
             customSongs.forEach(s => {
                 const k = (s.title + '|' + s.artist).toLowerCase();
                 if (!map.has(k)) map.set(k, s);
@@ -653,10 +765,7 @@
             turnOrder = Array.from(players.keys());
             turnIdx = 0;
             roundId = 0;
-            players.forEach(p => {
-                p.timeline = [deck.pop()];
-                p.tokens = 1; // Todos inician con 1 estrella
-            });
+            players.forEach(p => { p.timeline = [deck.pop()]; p.tokens = 2; });
 
             document.getElementById('lobby-view').style.display = 'none';
             document.getElementById('game-view').style.display = 'flex';
@@ -684,21 +793,15 @@
 
         async function startRound(advanceTurn) {
             audio.pause();
-            if (advanceTurn && activeModePlay === 'clasico') {
-                turnIdx = (turnIdx + 1) % turnOrder.length;
-            }
+            if (advanceTurn && activeModePlay === 'clasico') turnIdx = (turnIdx + 1) % turnOrder.length;
 
             roundId++;
             roundState = 'loading';
-            activePlacement = null;
-            hitsterClaims = [];
             document.getElementById('btn-next').style.display = 'none';
-            document.getElementById('btn-reveal-year').style.display = 'none';
             document.getElementById('btn-skip-bad').style.display = 'inline-block';
             document.getElementById('judge-decision-box').style.display = 'none';
             document.getElementById('judge-card').style.display = 'flex';
             document.getElementById('judge-status-text').textContent = 'Buscando canción...';
-            document.getElementById('hitster-claims-log').textContent = '';
             document.getElementById('judge-title').textContent = 'Cargando...';
             document.getElementById('judge-artist').textContent = '...';
             document.getElementById('judge-year').textContent = '----';
@@ -756,10 +859,10 @@
 
             document.getElementById('judge-decision-box').style.display = 'none';
             document.getElementById('btn-skip-bad').style.display = 'none';
-            document.getElementById('judge-status-text').textContent = `✅ ¡Aprobado! ${p.name} está colocando la carta en su línea del tiempo...`;
+            document.getElementById('judge-status-text').textContent = `✅ ¡Aprobado! ${p.name} está ubicando el año en su celular...`;
 
             client.publish(`hitster26/${roomCode}/to-ctrl/${p.id}`, JSON.stringify({
-                type: 'judge-approved', roundId, timeline: p.timeline, tokens: p.tokens
+                type: 'judge-approved', roundId, timeline: p.timeline, tokens: p.tokens, bonusToken: giveBonusToken
             }));
             renderScoreboard();
         }
@@ -796,31 +899,6 @@
             }
         };
 
-        function openHitsterWindow(playerId, slotIdx) {
-            activePlacement = { playerId, slotIdx };
-            hitsterClaims = [];
-            const activeP = players.get(playerId);
-
-            // Verificar si algún otro jugador tiene al menos 1 estrella para hacer Hitster
-            const anyCanHitster = Array.from(players.values()).some(pl => pl.id !== playerId && pl.tokens >= 1);
-            if (!anyCanHitster) {
-                revealPlacement(false);
-                return;
-            }
-
-            roundState = 'hitster-window';
-            audio.pause();
-            document.getElementById('judge-status-text').textContent = `⏳ ${activeP.name} ya colocó su carta. ¿Alguien grita ¡HITSTER!?`;
-            document.getElementById('hitster-claims-log').textContent = '';
-            document.getElementById('btn-reveal-year').style.display = 'inline-block';
-
-            client.publish(`hitster26/${roomCode}/to-all`, JSON.stringify({
-                type: 'hitster-window', roundId,
-                activeId: activeP.id, activeName: activeP.name,
-                activeTimeline: activeP.timeline, takenSlots: [slotIdx]
-            }));
-        }
-
         function isPlacementCorrect(timeline, slotIdx, songYear) {
             if (slotIdx === -99) return true;
             if (timeline.length === 0) return true;
@@ -829,55 +907,32 @@
             return songYear >= timeline[slotIdx - 1].year && songYear <= timeline[slotIdx].year;
         }
 
-        function revealPlacement(boughtDirect) {
-            if (roundState !== 'hitster-window' && roundState !== 'placing' && !boughtDirect) return;
+        function resolvePlacement(playerId, slotIdx, boughtDirect) {
             roundState = 'reveal';
             audio.pause();
             document.getElementById('judge-decision-box').style.display = 'none';
             document.getElementById('btn-skip-bad').style.display = 'none';
-            document.getElementById('btn-reveal-year').style.display = 'none';
 
-            const activeP = players.get(activePlacement.playerId);
-            const activeCorrect = isPlacementCorrect(activeP.timeline, activePlacement.slotIdx, activeSong.year);
-            let stealer = null;
+            const p = players.get(playerId);
+            const correct = isPlacementCorrect(p.timeline, slotIdx, activeSong.year);
 
-            if (activeCorrect) {
-                activeP.timeline.push({ ...activeSong });
-                activeP.timeline.sort((a, b) => a.year - b.year);
+            if (correct) {
+                p.timeline.push({ ...activeSong });
+                p.timeline.sort((a, b) => a.year - b.year);
                 play8BitSfx('win');
                 document.getElementById('judge-status-text').innerHTML = boughtDirect
-                    ? `🪙 ¡${activeP.name} compró la carta con 3 estrellas! (${activeSong.year})`
-                    : `<span style="color:#4ade80;">✅ ¡${activeP.name} ACERTÓ EL AÑO (${activeSong.year})! +1 Carta</span>`;
+                    ? `🪙 ¡${p.name} compró la carta con 3 fichas! (${activeSong.year})`
+                    : `<span style="color:#4ade80;">✅ ¡${p.name} ACERTÓ EL AÑO (${activeSong.year})! +1 Carta</span>`;
             } else {
-                // Revisar si algún retador de ¡HITSTER! acertó el hueco en la línea del tiempo del jugador en turno
-                const winningClaim = hitsterClaims.find(c => isPlacementCorrect(activeP.timeline, c.slotIdx, activeSong.year));
-                if (winningClaim) {
-                    stealer = players.get(winningClaim.challengerId);
-                    if (stealer) {
-                        stealer.timeline.push({ ...activeSong });
-                        stealer.timeline.sort((a, b) => a.year - b.year);
-                        play8BitSfx('win');
-                        document.getElementById('judge-status-text').innerHTML =
-                            `<span style="color:#fbbf24;">🚨 ¡HITSTER! ${stealer.name} robó la carta a ${activeP.name} (${activeSong.year})</span>`;
-                    }
-                } else {
-                    play8BitSfx('fail');
-                    document.getElementById('judge-status-text').innerHTML =
-                        `<span style="color:#f87171;">❌ ¡${activeP.name} FALLÓ EL AÑO! Nadie acertó. Era ${activeSong.year}</span>`;
-                }
+                play8BitSfx('fail');
+                document.getElementById('judge-status-text').innerHTML =
+                    `<span style="color:#f87171;">❌ ¡${p.name} FALLÓ EL AÑO! Era ${activeSong.year}</span>`;
             }
 
             players.forEach(pl => {
-                const isActive = pl.id === activeP.id;
-                const didChallenge = hitsterClaims.some(c => c.challengerId === pl.id);
-                const stoleSuccess = stealer && stealer.id === pl.id;
-                const stoleFail = didChallenge && !stoleSuccess;
-
+                const participated = pl.id === playerId;
                 client.publish(`hitster26/${roomCode}/to-ctrl/${pl.id}`, JSON.stringify({
-                    type: 'round-result',
-                    participated: isActive,
-                    correct: isActive ? activeCorrect : false,
-                    stoleSuccess, stoleFail,
+                    type: 'round-result', participated, correct: participated ? correct : false,
                     year: activeSong.year, title: activeSong.title, artist: activeSong.artist,
                     timeline: pl.timeline, tokens: pl.tokens
                 }));
@@ -885,15 +940,9 @@
 
             renderScoreboard();
 
-            const winner = Array.from(players.values()).find(pl => pl.timeline.length >= winTarget);
-            if (winner) {
-                setTimeout(() => showGameOver(winner), 2200);
-            } else {
-                document.getElementById('btn-next').style.display = 'inline-block';
-            }
+            if (p.timeline.length >= winTarget) setTimeout(() => showGameOver(p), 2200);
+            else document.getElementById('btn-next').style.display = 'inline-block';
         }
-
-        document.getElementById('btn-reveal-year').onclick = () => revealPlacement(false);
 
         function renderScoreboard() {
             const lb = document.getElementById('lb-list');
