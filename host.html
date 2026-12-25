@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>HITSTER 8-BIT - Pantalla</title>
+    <title>HITSTER 8-BIT - Juez</title>
     <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; }
@@ -29,7 +29,7 @@
         }
         button {
             border: 3px solid #fff; padding: 10px 14px;
-            font-family: 'Press Start 2P', monospace; font-size: 0.7rem;
+            font-family: 'Press Start 2P', monospace; font-size: 0.68rem; line-height: 1.4;
             cursor: pointer; color: white; box-shadow: 0 4px 0 #000;
         }
         button:active { transform: translateY(3px); box-shadow: 0 1px 0 #000; }
@@ -77,44 +77,27 @@
             color: white; font-family: 'Pixelify Sans', sans-serif; font-size: 1rem; font-weight: bold;
         }
 
-        /* Juego */
+        /* Pantalla del Juez */
         #game-view {
             display: none; flex-direction: column; align-items: center;
             justify-content: center; flex: 1; gap: 14px; text-align: center;
         }
-        .vinyl-box {
-            width: 210px; height: 210px; position: relative;
-            display: flex; align-items: center; justify-content: center;
+        .judge-card {
+            background: #090d1f; border: 4px solid #fbbf24;
+            box-shadow: 0 6px 0 #1e3a8a; padding: 16px;
+            width: 100%; max-width: 640px;
+            display: flex; flex-direction: column; align-items: center; gap: 10px;
         }
-        .vinyl-spin {
-            width: 196px; height: 196px; border-radius: 50%;
-            background: repeating-radial-gradient(#090d1f, #090d1f 6px, #1e293b 8px, #090d1f 10px);
-            border: 6px solid #fbbf24; display: flex; align-items: center; justify-content: center;
-            animation: spin 3s linear infinite;
+        .song-secret-box {
+            display: flex; align-items: center; gap: 14px;
+            background: #1e293b; border: 3px solid #38bdf8;
+            padding: 12px; width: 100%; text-align: left;
         }
-        .vinyl-center {
-            width: 62px; height: 62px; border-radius: 50%;
-            background: #dc2626; border: 4px solid #fff;
-            display: flex; align-items: center; justify-content: center;
-            font-family: 'Press Start 2P', monospace; font-size: 0.9rem;
+        .judge-actions {
+            display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; width: 100%;
         }
-        @keyframes spin { 100% { transform: rotate(360deg); } }
-
-        #reveal-card {
-            display: none; background: #090d1f; border: 4px solid #fbbf24;
-            padding: 16px; width: 100%; max-width: 560px;
-            box-shadow: 0 6px 0 #1e3a8a;
-        }
-        .reveal-year {
-            font-family: 'Press Start 2P', monospace; font-size: 2rem;
-            color: #fbbf24; margin-bottom: 8px;
-        }
-        .timer-bar-bg {
-            width: 100%; max-width: 520px; height: 18px;
-            background: #090d1f; border: 3px solid #fbbf24; padding: 2px;
-        }
-        #timer-bar { height: 100%; width: 100%; background: #22c55e; transition: width 0.1s linear; }
-        .lb-list { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 7px; }
+        .judge-actions button { flex: 1; min-width: 160px; }
+        .lb-list { width: 100%; max-width: 640px; display: flex; flex-direction: column; gap: 7px; }
         .lb-row {
             display: flex; justify-content: space-between; align-items: center;
             background: #1e293b; border: 3px solid #38bdf8; padding: 8px 12px; font-weight: bold;
@@ -123,11 +106,11 @@
 </head>
 <body>
     <div id="topbar">
-        <div class="pf" style="font-size:0.72rem;">
-            <span id="net-status">🟡 CONECTANDO...</span> | 💿 HITSTER 8-BIT
+        <div class="pf" style="font-size:0.7rem;">
+            <span id="net-status">🟡 CONECTANDO...</span> | ⚖️ MODO JUEZ
         </div>
         <div style="display:flex; align-items:center; gap:10px;">
-            <span class="pf" style="font-size:0.72rem;">SALA: <span id="room-code-text" class="badge">----</span></span>
+            <span class="pf" style="font-size:0.7rem;">SALA: <span id="room-code-text" class="badge">----</span></span>
             <button class="btn-red" id="btn-back-lobby" style="display:none; padding:6px 10px; font-size:0.62rem;">MENÚ</button>
         </div>
     </div>
@@ -151,8 +134,8 @@
             <div class="panel">
                 <h3 class="pf" style="margin:0; font-size:0.78rem; color:#fbbf24;">1. MODO DE JUEGO</h3>
                 <div class="mode-grid">
-                    <button class="mode-btn active" data-mode="clasico">🕹️ <strong>Clásico</strong><br><small>Por turnos + Fichas ⭐</small></button>
-                    <button class="mode-btn" data-mode="fiesta">🎉 <strong>Fiesta</strong><br><small>Todos a la vez</small></button>
+                    <button class="mode-btn active" data-mode="clasico">🕹️ <strong>Clásico</strong><br><small>Por turnos + Juez</small></button>
+                    <button class="mode-btn" data-mode="fiesta">🔔 <strong>Fiesta</strong><br><small>Timbre rápido + Juez</small></button>
                     <button class="mode-btn" data-mode="draft">🎤 <strong>Draft 10/n</strong><br><small>Artistas por jugador</small></button>
                 </div>
 
@@ -160,24 +143,20 @@
                     <span>En Draft jugar:</span>
                     <select id="draft-play-style">
                         <option value="clasico">Por turnos (Clásico)</option>
-                        <option value="fiesta">Todos a la vez (Fiesta)</option>
+                        <option value="fiesta">Con timbre (Fiesta)</option>
                     </select>
                 </div>
 
-                <!-- Sección de música (se oculta en Draft porque la eligen los jugadores) -->
                 <div id="music-config-box" style="display:flex; flex-direction:column; gap:10px;">
                     <h3 class="pf" style="margin:4px 0 0; font-size:0.78rem; color:#fbbf24;">2. MÚSICA Y AÑOS</h3>
-
                     <div class="verified-toggle">
                         <div>
                             <strong style="color:#fbbf24;">⭐ Éxitos con año 100% verificado</strong><br>
-                            <small style="color:#94a3b8;">37 clásicos reales (1968–2023). Desactívalo para usar solo búsquedas.</small>
+                            <small style="color:#94a3b8;">Clásicos reales (1968–2023). Desactívalo para usar solo búsquedas.</small>
                         </div>
                         <button id="btn-toggle-verified" class="btn-green" style="font-size:0.65rem; min-width:110px;">ACTIVADO</button>
                     </div>
-
                     <div class="chips-grid" id="preset-chips"></div>
-
                     <div style="display:flex; gap:8px;">
                         <input id="custom-search" type="text" placeholder="Agregar artista o género (ej. Soda Stereo)..." style="flex:1;">
                         <button class="btn-blue" id="btn-add-search">+ AGREGAR</button>
@@ -201,24 +180,40 @@
             </div>
         </div>
 
-        <!-- JUEGO -->
+        <!-- PANTALLA DEL JUEZ -->
         <div id="game-view">
             <div class="pf" id="turn-banner" style="font-size:0.95rem; color:#fbbf24; line-height:1.5;">TURNO DE PLAYER</div>
-            <div id="round-sub" style="font-size:1.1rem; color:#93c5fd;">Escucha y ubica el año en tu celular</div>
+            <div id="round-sub" style="font-size:1.1rem; color:#93c5fd;">Solo el Juez ve esta tarjeta</div>
 
-            <div class="vinyl-box" id="vinyl-box">
-                <div class="vinyl-spin"><div class="vinyl-center">?</div></div>
-            </div>
+            <div class="judge-card" id="judge-card">
+                <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+                    <span class="pf" style="font-size:0.65rem; color:#fbbf24;">🔒 TARJETA DEL JUEZ</span>
+                    <div style="display:flex; gap:6px;">
+                        <button class="btn-blue" id="btn-audio-toggle" style="padding:6px 10px; font-size:0.6rem;">⏸️ PAUSAR</button>
+                        <button class="btn-gold" id="btn-peek" style="padding:6px 10px; font-size:0.6rem;">👁️ OCULTAR</button>
+                    </div>
+                </div>
 
-            <div class="timer-bar-bg" id="timer-wrap" style="display:none;"><div id="timer-bar"></div></div>
+                <div class="song-secret-box" id="song-secret-box">
+                    <img id="judge-art" src="" style="width:84px; height:84px; border:3px solid #fff; object-fit:cover;">
+                    <div style="flex:1;">
+                        <div style="font-size:1.35rem; font-weight:bold; color:#fbbf24;" id="judge-title">Cargando...</div>
+                        <div style="font-size:1.1rem; color:#f8fafc;" id="judge-artist">...</div>
+                        <div class="pf" style="font-size:0.95rem; color:#4ade80; margin-top:6px;" id="judge-year">----</div>
+                    </div>
+                </div>
 
-            <div id="reveal-card">
-                <div class="reveal-year" id="reveal-year">1994</div>
-                <img id="reveal-art" src="" style="width:120px; height:120px; border:3px solid #fff; margin-bottom:8px; object-fit:cover;">
-                <div style="font-size:1.35rem; font-weight:bold;" id="reveal-title"></div>
-                <div style="font-size:1.05rem; color:#93c5fd; margin-bottom:10px;" id="reveal-artist"></div>
-                <div id="reveal-outcome" style="font-size:1.15rem; font-weight:bold; margin-bottom:10px;"></div>
-                <button class="btn-gold" id="btn-give-token" style="display:none; margin:0 auto 6px; font-size:0.65rem;">⭐ +1 FICHA (DIJO TÍTULO Y ARTISTA)</button>
+                <!-- Botones del Juez cuando el jugador intenta adivinar -->
+                <div id="judge-decision-box" style="width:100%; display:none; flex-direction:column; gap:8px;">
+                    <div id="judge-prompt" style="font-size:1.1rem; color:#fde047; font-weight:bold;">¿Adivinó la canción o el artista?</div>
+                    <div class="judge-actions">
+                        <button class="btn-green" id="btn-judge-ok">✅ SÍ ADIVINÓ (DAR CHANCE)</button>
+                        <button class="btn-gold" id="btn-judge-both">✅⭐ AMBOS (+1 FICHA + CHANCE)</button>
+                        <button class="btn-red" id="btn-judge-fail">❌ NO ADIVINÓ</button>
+                    </div>
+                </div>
+
+                <div id="judge-status-text" style="font-size:1.1rem; font-weight:bold; color:#93c5fd;"></div>
             </div>
 
             <div class="lb-list" id="lb-list"></div>
@@ -295,7 +290,7 @@
         });
 
         const players = new Map();
-        let selectedMode = 'clasico'; // clasico | fiesta | draft
+        let selectedMode = 'clasico';
         let verifiedEnabled = true;
         let customSongs = [];
         let draftSongs = [];
@@ -305,16 +300,15 @@
         let turnIdx = 0;
         let activeSong = null;
         let activeModePlay = 'clasico';
-        let roundState = 'lobby';
-        let fiestaTimer = null;
-        let fiestaTimeLeft = 20;
+        let roundState = 'lobby'; // lobby | loading | listening | buzzed | placing | reveal | gameover
+        let currentPlacingId = null;
         let winTarget = 8;
+        let secretHidden = false;
 
         const audio = document.getElementById('player-audio');
         const lobbyMsg = document.getElementById('lobby-msg');
 
-        // Sonido 8-bit simple con WebAudio
-        function play8BitSfx(win) {
+        function play8BitSfx(type) {
             try {
                 const ac = new (window.AudioContext || window.webkitAudioContext)();
                 const osc = ac.createOscillator();
@@ -322,15 +316,18 @@
                 osc.type = 'square';
                 osc.connect(g); g.connect(ac.destination);
                 g.gain.value = 0.08;
-                if (win) {
+                if (type === 'win') {
                     osc.frequency.setValueAtTime(523, ac.currentTime);
                     osc.frequency.setValueAtTime(659, ac.currentTime + 0.08);
                     osc.frequency.setValueAtTime(784, ac.currentTime + 0.16);
+                } else if (type === 'buzz') {
+                    osc.frequency.setValueAtTime(880, ac.currentTime);
+                    osc.frequency.setValueAtTime(988, ac.currentTime + 0.07);
                 } else {
                     osc.frequency.setValueAtTime(220, ac.currentTime);
                     osc.frequency.setValueAtTime(160, ac.currentTime + 0.12);
                 }
-                osc.start(); osc.stop(ac.currentTime + 0.3);
+                osc.start(); osc.stop(ac.currentTime + 0.28);
             } catch (e) {}
         }
 
@@ -357,8 +354,7 @@
                     players.set(cid, {
                         id: cid, name: (data.name || 'PLAYER').slice(0, 14),
                         color: COLORS[players.size % COLORS.length],
-                        timeline: [], tokens: 2, draftArtists: [],
-                        placedRound: 0, placedSlot: -1, lastCorrect: false
+                        timeline: [], tokens: 2, draftArtists: []
                     });
                     renderPlayersLobby();
                     if (selectedMode === 'draft') broadcastDraftConfig();
@@ -375,33 +371,35 @@
                 if (!p) return;
                 p.draftArtists = (data.artists || []).slice(0, getDraftCeiling());
                 await rebuildDraftPool();
-            } else if (data.type === 'place') {
+            } else if (data.type === 'buzz') {
+                if (roundState !== 'listening' || activeModePlay !== 'fiesta' || data.roundId !== roundId) return;
                 const p = players.get(data.clientId);
-                if (!p) {
-                    client.publish(`hitster26/${roomCode}/to-ctrl/${data.clientId}`, JSON.stringify({ type: 'rejoin' }));
-                    return;
-                }
-                if (roundState === 'playing' && data.roundId === roundId && p.placedRound !== roundId) {
-                    p.placedRound = roundId;
-                    p.placedSlot = data.slotIdx;
-                    if (activeModePlay === 'clasico') {
-                        revealRound();
-                    } else if (Array.from(players.values()).every(pl => pl.placedRound === roundId)) {
-                        revealRound();
-                    }
-                }
+                if (!p) return;
+                roundState = 'buzzed';
+                currentPlacingId = p.id;
+                audio.pause();
+                play8BitSfx('buzz');
+
+                client.publish(`hitster26/${roomCode}/to-all`, JSON.stringify({
+                    type: 'buzz-locked', roundId, buzzerId: p.id, buzzerName: p.name
+                }));
+
+                document.getElementById('judge-decision-box').style.display = 'flex';
+                document.getElementById('judge-prompt').textContent = `🙋 ¡${p.name.toUpperCase()} TOCÓ EL TIMBRE! ¿Adivinó título o artista?`;
+                document.getElementById('judge-status-text').textContent = '';
+            } else if (data.type === 'place') {
+                if (roundState !== 'placing' || data.roundId !== roundId || data.clientId !== currentPlacingId) return;
+                resolvePlacement(data.clientId, data.slotIdx, false);
             } else if (data.type === 'use-token') {
                 const p = players.get(data.clientId);
-                if (!p || roundState !== 'playing' || data.roundId !== roundId) return;
+                if (!p || roundState !== 'listening' || data.roundId !== roundId || data.clientId !== currentPlacingId) return;
                 if (data.action === 'skip' && p.tokens >= 1) {
                     p.tokens -= 1;
                     syncPlayer(p);
                     startRound(false);
                 } else if (data.action === 'buy' && p.tokens >= 3) {
                     p.tokens -= 3;
-                    p.placedRound = roundId;
-                    p.placedSlot = -99; // compra directa
-                    revealRound(true);
+                    resolvePlacement(p.id, -99, true);
                 }
             } else if (data.type === 'leave') {
                 players.delete(data.clientId);
@@ -416,14 +414,11 @@
             }));
         }
 
-        function getDraftCeiling() {
-            return Math.max(1, Math.floor(10 / Math.max(1, players.size)));
-        }
+        function getDraftCeiling() { return Math.max(1, Math.floor(10 / Math.max(1, players.size))); }
 
         function broadcastDraftConfig() {
-            const maxPerPlayer = getDraftCeiling();
             client.publish(`hitster26/${roomCode}/to-all`, JSON.stringify({
-                type: 'draft-config', active: selectedMode === 'draft', maxPerPlayer
+                type: 'draft-config', active: selectedMode === 'draft', maxPerPlayer: getDraftCeiling()
             }));
             renderDraftStatus();
         }
@@ -457,7 +452,6 @@
             renderDraftStatus();
         }
 
-        // iTunes JSONP con filtro anti-recopilaciones
         function cleanTitle(str) {
             return str.replace(/\s*\(.*?\)/g, '').replace(/\s*\[.*?\]/g, '')
                 .replace(/\s*-\s*(Remastered|En Vivo|Live|Radio Edit|Version|Versión).*$/i, '').trim();
@@ -493,16 +487,14 @@
                     const prev = byKey.get(key);
                     if (!prev || year < prev.year) {
                         byKey.set(key, {
-                            title, artist, year,
-                            previewUrl: item.previewUrl,
-                            art: (item.artworkUrl100 || '').replace('100x100bb', '400x400bb'),
-                            verified: false
+                            title, artist, year, previewUrl: item.previewUrl,
+                            art: (item.artworkUrl100 || '').replace('100x100bb', '400x400bb'), verified: false
                         });
                     }
                 });
             };
             pass(false);
-            if (byKey.size < 4) pass(true); // Respaldo si el artista solo tiene recopilaciones
+            if (byKey.size < 4) pass(true);
             return Array.from(byKey.values());
         }
 
@@ -519,8 +511,7 @@
             for (const artist of allArtists) {
                 try {
                     const res = await fetchItunesJSONP(artist, 40);
-                    const cleaned = extractCleanSongs(res, artist);
-                    cleaned.forEach(s => {
+                    extractCleanSongs(res, artist).forEach(s => {
                         const k = (s.title + '|' + s.artist).toLowerCase();
                         if (!merged.has(k)) merged.set(k, s);
                     });
@@ -534,9 +525,7 @@
         function getActivePool() {
             if (selectedMode === 'draft') return [...draftSongs];
             const map = new Map();
-            if (verifiedEnabled) {
-                VERIFIED_HITS.forEach(s => map.set((s.title + '|' + s.artist).toLowerCase(), { ...s }));
-            }
+            if (verifiedEnabled) VERIFIED_HITS.forEach(s => map.set((s.title + '|' + s.artist).toLowerCase(), { ...s }));
             customSongs.forEach(s => {
                 const k = (s.title + '|' + s.artist).toLowerCase();
                 if (!map.has(k)) map.set(k, s);
@@ -544,11 +533,8 @@
             return Array.from(map.values());
         }
 
-        function updatePoolCount() {
-            document.getElementById('pool-count').textContent = getActivePool().length;
-        }
+        function updatePoolCount() { document.getElementById('pool-count').textContent = getActivePool().length; }
 
-        // UI Lobby
         document.querySelectorAll('.mode-btn').forEach(btn => {
             btn.onclick = () => {
                 document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
@@ -628,8 +614,7 @@
             return a;
         }
 
-        // Empezar juego
-        document.getElementById('btn-start').onclick = async () => {
+        document.getElementById('btn-start').onclick = () => {
             if (players.size === 0) { lobbyMsg.textContent = 'Conecta al menos 1 celular.'; return; }
             const pool = getActivePool();
             winTarget = Number(document.getElementById('win-target').value);
@@ -637,7 +622,6 @@
                 lobbyMsg.textContent = `Necesitas al menos ${players.size + 4} canciones en el mazo.`; return;
             }
 
-            // Desbloquear audio
             audio.muted = true;
             audio.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
             audio.play().then(() => { audio.pause(); audio.muted = false; }).catch(() => { audio.muted = false; });
@@ -645,21 +629,19 @@
             deck = shuffle(pool);
             activeModePlay = selectedMode === 'draft' ? document.getElementById('draft-play-style').value : selectedMode;
 
-            // Repartir 1 carta inicial distinta a cada jugador
             turnOrder = Array.from(players.keys());
             turnIdx = 0;
+            roundId = 0;
             players.forEach(p => {
-                const startCard = deck.pop();
-                p.timeline = [startCard];
+                p.timeline = [deck.pop()];
                 p.tokens = 2;
-                p.placedRound = 0;
             });
 
             document.getElementById('lobby-view').style.display = 'none';
             document.getElementById('game-view').style.display = 'flex';
             document.getElementById('btn-back-lobby').style.display = 'inline-block';
 
-            startRound(true);
+            startRound(false);
         };
 
         async function drawPlayableSong() {
@@ -680,143 +662,161 @@
         }
 
         async function startRound(advanceTurn) {
-            if (fiestaTimer) clearInterval(fiestaTimer);
             audio.pause();
-
             if (advanceTurn && activeModePlay === 'clasico') {
                 turnIdx = (turnIdx + 1) % turnOrder.length;
-                if (roundId === 0) turnIdx = 0;
             }
 
             roundId++;
             roundState = 'loading';
-            document.getElementById('reveal-card').style.display = 'none';
             document.getElementById('btn-next').style.display = 'none';
-            document.getElementById('btn-give-token').style.display = 'none';
             document.getElementById('btn-skip-bad').style.display = 'inline-block';
-            document.getElementById('vinyl-box').style.display = 'flex';
-            document.getElementById('lb-list').innerHTML = '';
+            document.getElementById('judge-decision-box').style.display = 'none';
+            document.getElementById('judge-card').style.display = 'flex';
+            document.getElementById('judge-status-text').textContent = 'Buscando canción...';
+            document.getElementById('judge-title').textContent = 'Cargando...';
+            document.getElementById('judge-artist').textContent = '...';
+            document.getElementById('judge-year').textContent = '----';
+            document.getElementById('judge-art').src = '';
 
             const activeId = turnOrder[turnIdx % turnOrder.length];
             const activePlayer = players.get(activeId);
+            currentPlacingId = activeModePlay === 'clasico' ? activeId : null;
 
             document.getElementById('turn-banner').textContent = activeModePlay === 'fiesta'
-                ? '🎉 RONDA PARA TODOS' : `🕹️ TURNO DE ${activePlayer ? activePlayer.name.toUpperCase() : ''}`;
-            document.getElementById('round-sub').textContent = 'Buscando disco en la caja...';
+                ? '🔔 MODO FIESTA (TIMBRE)' : `🕹️ TURNO DE ${activePlayer ? activePlayer.name.toUpperCase() : ''}`;
+            document.getElementById('round-sub').textContent = activeModePlay === 'fiesta'
+                ? 'El primero que toque el timbre dice la respuesta al Juez'
+                : 'El jugador debe decir el título o artista al Juez';
 
             activeSong = await drawPlayableSong();
-            if (!activeSong) {
-                document.getElementById('round-sub').textContent = '¡Se acabaron las canciones del mazo!';
-                showGameOver();
-                return;
+            if (!activeSong) { showGameOver(); return; }
+
+            roundState = 'listening';
+            document.getElementById('judge-title').textContent = activeSong.title;
+            document.getElementById('judge-artist').textContent = activeSong.artist;
+            document.getElementById('judge-year').textContent = `AÑO: ${activeSong.year}${activeSong.verified ? ' ⭐' : ''}`;
+            document.getElementById('judge-art').src = activeSong.art || '';
+            document.getElementById('btn-audio-toggle').textContent = '⏸️ PAUSAR';
+
+            if (activeModePlay === 'clasico') {
+                document.getElementById('judge-decision-box').style.display = 'flex';
+                document.getElementById('judge-prompt').textContent = `¿${activePlayer ? activePlayer.name : ''} adivinó la canción o artista?`;
+                document.getElementById('judge-status-text').textContent = '';
+            } else {
+                document.getElementById('judge-decision-box').style.display = 'none';
+                document.getElementById('judge-status-text').textContent = '⏳ Esperando a que alguien toque el timbre...';
             }
 
-            roundState = 'playing';
-            document.getElementById('round-sub').textContent = '🎧 Escucha la canción y colócala en tu línea del tiempo';
-
             players.forEach(p => {
-                p.placedRound = 0;
                 client.publish(`hitster26/${roomCode}/to-ctrl/${p.id}`, JSON.stringify({
-                    type: 'round-start', roundId, mode: activeModePlay,
+                    type: 'round-listen', roundId, mode: activeModePlay,
                     activeId, activeName: activePlayer ? activePlayer.name : '',
                     timeline: p.timeline, tokens: p.tokens
                 }));
             });
 
+            renderScoreboard();
             audio.src = activeSong.previewUrl;
             audio.play().catch(() => {});
-
-            const timerWrap = document.getElementById('timer-wrap');
-            if (activeModePlay === 'fiesta') {
-                timerWrap.style.display = 'block';
-                fiestaTimeLeft = 20;
-                document.getElementById('timer-bar').style.width = '100%';
-                fiestaTimer = setInterval(() => {
-                    fiestaTimeLeft -= 0.1;
-                    if (fiestaTimeLeft <= 0) { revealRound(); return; }
-                    document.getElementById('timer-bar').style.width = ((fiestaTimeLeft / 20) * 100) + '%';
-                }, 100);
-            } else {
-                timerWrap.style.display = 'none';
-            }
         }
 
+        // Decisiones del Juez
+        function approvePlayer(giveBonusToken) {
+            const p = players.get(currentPlacingId);
+            if (!p || (roundState !== 'listening' && roundState !== 'buzzed')) return;
+
+            roundState = 'placing';
+            if (giveBonusToken) p.tokens += 1;
+            play8BitSfx('win');
+
+            document.getElementById('judge-decision-box').style.display = 'none';
+            document.getElementById('btn-skip-bad').style.display = 'none';
+            document.getElementById('judge-status-text').textContent = `✅ ¡Aprobado! ${p.name} está colocando la carta en su línea del tiempo...`;
+
+            client.publish(`hitster26/${roomCode}/to-ctrl/${p.id}`, JSON.stringify({
+                type: 'judge-approved', roundId, timeline: p.timeline, tokens: p.tokens, bonusToken: giveBonusToken
+            }));
+            renderScoreboard();
+        }
+
+        document.getElementById('btn-judge-ok').onclick = () => approvePlayer(false);
+        document.getElementById('btn-judge-both').onclick = () => approvePlayer(true);
+
+        document.getElementById('btn-judge-fail').onclick = () => {
+            const p = players.get(currentPlacingId);
+            if (!p) return;
+            play8BitSfx('fail');
+
+            if (activeModePlay === 'fiesta' && roundState === 'buzzed') {
+                // Reabrir timbre para los demás jugadores
+                roundState = 'listening';
+                currentPlacingId = null;
+                document.getElementById('judge-decision-box').style.display = 'none';
+                document.getElementById('judge-status-text').textContent = `❌ ${p.name} falló. Timbre abierto para los demás...`;
+                audio.play().catch(() => {});
+                client.publish(`hitster26/${roomCode}/to-all`, JSON.stringify({
+                    type: 'buzz-reopen', roundId, failedId: p.id
+                }));
+            } else if (activeModePlay === 'clasico' && roundState === 'listening') {
+                // Pierde el turno
+                roundState = 'reveal';
+                audio.pause();
+                document.getElementById('judge-decision-box').style.display = 'none';
+                document.getElementById('btn-skip-bad').style.display = 'none';
+                document.getElementById('judge-status-text').textContent = `❌ ${p.name} no adivinó la canción/artista. Pierde su turno.`;
+                document.getElementById('btn-next').style.display = 'inline-block';
+
+                client.publish(`hitster26/${roomCode}/to-all`, JSON.stringify({
+                    type: 'judge-rejected', roundId, playerName: p.name,
+                    songTitle: activeSong.title, songArtist: activeSong.artist, songYear: activeSong.year
+                }));
+            }
+        };
+
         function isPlacementCorrect(timeline, slotIdx, songYear) {
-            if (slotIdx === -99) return true; // Compra directa con 3 fichas
+            if (slotIdx === -99) return true;
             if (timeline.length === 0) return true;
             if (slotIdx === 0) return songYear <= timeline[0].year;
             if (slotIdx === timeline.length) return songYear >= timeline[timeline.length - 1].year;
             return songYear >= timeline[slotIdx - 1].year && songYear <= timeline[slotIdx].year;
         }
 
-        function revealRound(boughtDirect = false) {
-            if (roundState !== 'playing') return;
+        function resolvePlacement(playerId, slotIdx, boughtDirect) {
             roundState = 'reveal';
-            if (fiestaTimer) clearInterval(fiestaTimer);
-
-            document.getElementById('vinyl-box').style.display = 'none';
-            document.getElementById('timer-wrap').style.display = 'none';
+            audio.pause();
+            document.getElementById('judge-decision-box').style.display = 'none';
             document.getElementById('btn-skip-bad').style.display = 'none';
-            document.getElementById('reveal-card').style.display = 'block';
-            document.getElementById('reveal-year').textContent = activeSong.year + (activeSong.verified ? ' ⭐' : '');
-            document.getElementById('reveal-art').src = activeSong.art || '';
-            document.getElementById('reveal-title').textContent = activeSong.title;
-            document.getElementById('reveal-artist').textContent = activeSong.artist;
 
-            let anyCorrect = false;
-            const activeId = turnOrder[turnIdx % turnOrder.length];
-            const outcomeNames = [];
+            const p = players.get(playerId);
+            const correct = isPlacementCorrect(p.timeline, slotIdx, activeSong.year);
 
-            players.forEach(p => {
-                const participated = p.placedRound === roundId;
-                let correct = false;
-                if (participated) {
-                    correct = isPlacementCorrect(p.timeline, p.placedSlot, activeSong.year);
-                    if (correct) {
-                        anyCorrect = true;
-                        p.timeline.push({ ...activeSong });
-                        p.timeline.sort((a, b) => a.year - b.year);
-                        outcomeNames.push(`✅ ${p.name}`);
-                    } else {
-                        outcomeNames.push(`❌ ${p.name}`);
-                    }
-                }
-                p.lastCorrect = correct;
+            if (correct) {
+                p.timeline.push({ ...activeSong });
+                p.timeline.sort((a, b) => a.year - b.year);
+                play8BitSfx('win');
+                document.getElementById('judge-status-text').innerHTML = boughtDirect
+                    ? `🪙 ¡${p.name} compró la carta con 3 fichas! (${activeSong.year})`
+                    : `<span style="color:#4ade80;">✅ ¡${p.name} ACERTÓ EL AÑO (${activeSong.year})! +1 Carta</span>`;
+            } else {
+                play8BitSfx('fail');
+                document.getElementById('judge-status-text').innerHTML =
+                    `<span style="color:#f87171;">❌ ¡${p.name} FALLÓ EL AÑO! Era ${activeSong.year}</span>`;
+            }
 
-                client.publish(`hitster26/${roomCode}/to-ctrl/${p.id}`, JSON.stringify({
-                    type: 'round-result', participated, correct,
+            players.forEach(pl => {
+                const participated = pl.id === playerId;
+                client.publish(`hitster26/${roomCode}/to-ctrl/${pl.id}`, JSON.stringify({
+                    type: 'round-result', participated, correct: participated ? correct : false,
                     year: activeSong.year, title: activeSong.title, artist: activeSong.artist,
-                    timeline: p.timeline, tokens: p.tokens
+                    timeline: pl.timeline, tokens: pl.tokens
                 }));
             });
 
-            play8BitSfx(anyCorrect);
-
-            document.getElementById('reveal-outcome').innerHTML = boughtDirect
-                ? '🪙 Carta comprada con 3 fichas!'
-                : (outcomeNames.length ? outcomeNames.join('  •  ') : 'Nadie colocó a tiempo');
-
-            const btnToken = document.getElementById('btn-give-token');
-            if (activeModePlay === 'clasico' && players.has(activeId)) {
-                btnToken.style.display = 'inline-block';
-                btnToken.disabled = false;
-                btnToken.textContent = `⭐ +1 FICHA A ${players.get(activeId).name.toUpperCase()} (DIJO NOMBRE Y ARTISTA)`;
-                btnToken.onclick = () => {
-                    const ap = players.get(activeId);
-                    if (!ap) return;
-                    ap.tokens += 1;
-                    syncPlayer(ap);
-                    btnToken.disabled = true;
-                    btnToken.textContent = `✔ FICHA ENTREGADA A ${ap.name.toUpperCase()}`;
-                    renderScoreboard();
-                };
-            }
-
             renderScoreboard();
 
-            const winner = Array.from(players.values()).find(p => p.timeline.length >= winTarget);
-            if (winner) {
-                setTimeout(() => showGameOver(winner), 2500);
+            if (p.timeline.length >= winTarget) {
+                setTimeout(() => showGameOver(p), 2200);
             } else {
                 document.getElementById('btn-next').style.display = 'inline-block';
             }
@@ -838,13 +838,10 @@
         function showGameOver(winner = null) {
             roundState = 'gameover';
             audio.pause();
-            if (!winner) {
-                winner = Array.from(players.values()).sort((a, b) => b.timeline.length - a.timeline.length)[0];
-            }
+            if (!winner) winner = Array.from(players.values()).sort((a, b) => b.timeline.length - a.timeline.length)[0];
             document.getElementById('turn-banner').textContent = `🏆 ¡GANÓ ${winner ? winner.name.toUpperCase() : ''}!`;
             document.getElementById('round-sub').textContent = 'COURSE CLEAR!';
-            document.getElementById('vinyl-box').style.display = 'none';
-            document.getElementById('reveal-card').style.display = 'none';
+            document.getElementById('judge-card').style.display = 'none';
             document.getElementById('btn-next').style.display = 'none';
             document.getElementById('btn-skip-bad').style.display = 'none';
             renderScoreboard();
@@ -854,11 +851,22 @@
             }));
         }
 
+        // Controles del Juez
+        document.getElementById('btn-audio-toggle').onclick = () => {
+            if (audio.paused) { audio.play().catch(() => {}); document.getElementById('btn-audio-toggle').textContent = '⏸️ PAUSAR'; }
+            else { audio.pause(); document.getElementById('btn-audio-toggle').textContent = '▶ SONAR'; }
+        };
+
+        document.getElementById('btn-peek').onclick = () => {
+            secretHidden = !secretHidden;
+            document.getElementById('song-secret-box').style.visibility = secretHidden ? 'hidden' : 'visible';
+            document.getElementById('btn-peek').textContent = secretHidden ? '👁️ VER' : '👁️ OCULTAR';
+        };
+
         document.getElementById('btn-next').onclick = () => startRound(true);
         document.getElementById('btn-skip-bad').onclick = () => startRound(false);
 
         document.getElementById('btn-back-lobby').onclick = () => {
-            if (fiestaTimer) clearInterval(fiestaTimer);
             audio.pause();
             roundState = 'lobby';
             document.getElementById('game-view').style.display = 'none';
