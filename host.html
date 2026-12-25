@@ -77,7 +77,6 @@
             color: white; font-family: 'Pixelify Sans', sans-serif; font-size: 1rem; font-weight: bold;
         }
 
-        /* Pantalla del Juez */
         #game-view {
             display: none; flex-direction: column; align-items: center;
             justify-content: center; flex: 1; gap: 14px; text-align: center;
@@ -116,7 +115,6 @@
     </div>
 
     <div class="container">
-        <!-- LOBBY -->
         <div id="lobby-view">
             <div class="panel" style="align-items:center; text-align:center;">
                 <h3 class="pf" style="margin:0; font-size:0.8rem; color:#fbbf24;">📱 ESCANEA PARA JUGAR</h3>
@@ -180,7 +178,6 @@
             </div>
         </div>
 
-        <!-- PANTALLA DEL JUEZ -->
         <div id="game-view">
             <div class="pf" id="turn-banner" style="font-size:0.95rem; color:#fbbf24; line-height:1.5;">TURNO DE PLAYER</div>
             <div id="round-sub" style="font-size:1.1rem; color:#93c5fd;">Solo el Juez ve esta tarjeta</div>
@@ -203,7 +200,6 @@
                     </div>
                 </div>
 
-                <!-- Botones del Juez cuando el jugador intenta adivinar -->
                 <div id="judge-decision-box" style="width:100%; display:none; flex-direction:column; gap:8px;">
                     <div id="judge-prompt" style="font-size:1.1rem; color:#fde047; font-weight:bold;">¿Adivinó la canción o el artista?</div>
                     <div class="judge-actions">
@@ -214,6 +210,8 @@
                 </div>
 
                 <div id="judge-status-text" style="font-size:1.1rem; font-weight:bold; color:#93c5fd;"></div>
+                <div id="hitster-claims-log" style="font-size:1rem; color:#fbbf24;"></div>
+                <button class="btn-gold" id="btn-reveal-year" style="display:none; width:100%; padding:14px;">👁️ REVELAR AÑO</button>
             </div>
 
             <div class="lb-list" id="lb-list"></div>
@@ -300,8 +298,10 @@
         let turnIdx = 0;
         let activeSong = null;
         let activeModePlay = 'clasico';
-        let roundState = 'lobby'; // lobby | loading | listening | buzzed | placing | reveal | gameover
+        let roundState = 'lobby'; // lobby | loading | listening | buzzed | placing | hitster-window | reveal | gameover
         let currentPlacingId = null;
+        let activePlacement = null; // { playerId, slotIdx }
+        let hitsterClaims = []; // [{ challengerId, slotIdx }]
         let winTarget = 8;
         let secretHidden = false;
 
@@ -331,7 +331,6 @@
             } catch (e) {}
         }
 
-        // MQTT
         const client = mqtt.connect(BROKER_URL, {
             clientId: 'hs_host_' + roomCode + '_' + Math.random().toString(36).slice(2, 6),
             clean: true, connectTimeout: 6000
@@ -354,7 +353,7 @@
                     players.set(cid, {
                         id: cid, name: (data.name || 'PLAYER').slice(0, 14),
                         color: COLORS[players.size % COLORS.length],
-                        timeline: [], tokens: 2, draftArtists: []
+                        timeline: [], tokens: 1, draftArtists: []
                     });
                     renderPlayersLobby();
                     if (selectedMode === 'draft') broadcastDraftConfig();
@@ -389,7 +388,28 @@
                 document.getElementById('judge-status-text').textContent = '';
             } else if (data.type === 'place') {
                 if (roundState !== 'placing' || data.roundId !== roundId || data.clientId !== currentPlacingId) return;
-                resolvePlacement(data.clientId, data.slotIdx, false);
+                openHitsterWindow(data.clientId, data.slotIdx);
+            } else if (data.type === 'hitster-claim') {
+                if (roundState !== 'hitster-window' || data.roundId !== roundId) return;
+                const challenger = players.get(data.clientId);
+                if (!challenger || challenger.id === activePlacement.playerId || challenger.tokens < 1) return;
+                if (hitsterClaims.some(c => c.challengerId === challenger.id)) return;
+                const taken = [activePlacement.slotIdx, ...hitsterClaims.map(c => c.slotIdx)];
+                if (taken.includes(data.slotIdx)) return;
+
+                challenger.tokens -= 1;
+                hitsterClaims.push({ challengerId: challenger.id, slotIdx: data.slotIdx });
+                syncPlayer(challenger);
+                play8BitSfx('buzz');
+
+                const updatedTaken = [activePlacement.slotIdx, ...hitsterClaims.map(c => c.slotIdx)];
+                client.publish(`hitster26/${roomCode}/to-all`, JSON.stringify({
+                    type: 'hitster-slots-update', roundId, takenSlots: updatedTaken
+                }));
+
+                const names = hitsterClaims.map(c => players.get(c.challengerId)?.name).filter(Boolean);
+                document.getElementById('hitster-claims-log').textContent = `🚨 ¡HITSTER de: ${names.join(', ')}!`;
+                renderScoreboard();
             } else if (data.type === 'use-token') {
                 const p = players.get(data.clientId);
                 if (!p || roundState !== 'listening' || data.roundId !== roundId || data.clientId !== currentPlacingId) return;
@@ -399,7 +419,9 @@
                     startRound(false);
                 } else if (data.action === 'buy' && p.tokens >= 3) {
                     p.tokens -= 3;
-                    resolvePlacement(p.id, -99, true);
+                    activePlacement = { playerId: p.id, slotIdx: -99 };
+                    hitsterClaims = [];
+                    revealPlacement(true);
                 }
             } else if (data.type === 'leave') {
                 players.delete(data.clientId);
@@ -634,7 +656,7 @@
             roundId = 0;
             players.forEach(p => {
                 p.timeline = [deck.pop()];
-                p.tokens = 2;
+                p.tokens = 1; // Todos inician con 1 estrella
             });
 
             document.getElementById('lobby-view').style.display = 'none';
@@ -669,11 +691,15 @@
 
             roundId++;
             roundState = 'loading';
+            activePlacement = null;
+            hitsterClaims = [];
             document.getElementById('btn-next').style.display = 'none';
+            document.getElementById('btn-reveal-year').style.display = 'none';
             document.getElementById('btn-skip-bad').style.display = 'inline-block';
             document.getElementById('judge-decision-box').style.display = 'none';
             document.getElementById('judge-card').style.display = 'flex';
             document.getElementById('judge-status-text').textContent = 'Buscando canción...';
+            document.getElementById('hitster-claims-log').textContent = '';
             document.getElementById('judge-title').textContent = 'Cargando...';
             document.getElementById('judge-artist').textContent = '...';
             document.getElementById('judge-year').textContent = '----';
@@ -721,7 +747,6 @@
             audio.play().catch(() => {});
         }
 
-        // Decisiones del Juez
         function approvePlayer(giveBonusToken) {
             const p = players.get(currentPlacingId);
             if (!p || (roundState !== 'listening' && roundState !== 'buzzed')) return;
@@ -735,7 +760,7 @@
             document.getElementById('judge-status-text').textContent = `✅ ¡Aprobado! ${p.name} está colocando la carta en su línea del tiempo...`;
 
             client.publish(`hitster26/${roomCode}/to-ctrl/${p.id}`, JSON.stringify({
-                type: 'judge-approved', roundId, timeline: p.timeline, tokens: p.tokens, bonusToken: giveBonusToken
+                type: 'judge-approved', roundId, timeline: p.timeline, tokens: p.tokens
             }));
             renderScoreboard();
         }
@@ -749,7 +774,6 @@
             play8BitSfx('fail');
 
             if (activeModePlay === 'fiesta' && roundState === 'buzzed') {
-                // Reabrir timbre para los demás jugadores
                 roundState = 'listening';
                 currentPlacingId = null;
                 document.getElementById('judge-decision-box').style.display = 'none';
@@ -759,7 +783,6 @@
                     type: 'buzz-reopen', roundId, failedId: p.id
                 }));
             } else if (activeModePlay === 'clasico' && roundState === 'listening') {
-                // Pierde el turno
                 roundState = 'reveal';
                 audio.pause();
                 document.getElementById('judge-decision-box').style.display = 'none';
@@ -774,6 +797,31 @@
             }
         };
 
+        function openHitsterWindow(playerId, slotIdx) {
+            activePlacement = { playerId, slotIdx };
+            hitsterClaims = [];
+            const activeP = players.get(playerId);
+
+            // Verificar si algún otro jugador tiene al menos 1 estrella para hacer Hitster
+            const anyCanHitster = Array.from(players.values()).some(pl => pl.id !== playerId && pl.tokens >= 1);
+            if (!anyCanHitster) {
+                revealPlacement(false);
+                return;
+            }
+
+            roundState = 'hitster-window';
+            audio.pause();
+            document.getElementById('judge-status-text').textContent = `⏳ ${activeP.name} ya colocó su carta. ¿Alguien grita ¡HITSTER!?`;
+            document.getElementById('hitster-claims-log').textContent = '';
+            document.getElementById('btn-reveal-year').style.display = 'inline-block';
+
+            client.publish(`hitster26/${roomCode}/to-all`, JSON.stringify({
+                type: 'hitster-window', roundId,
+                activeId: activeP.id, activeName: activeP.name,
+                activeTimeline: activeP.timeline, takenSlots: [slotIdx]
+            }));
+        }
+
         function isPlacementCorrect(timeline, slotIdx, songYear) {
             if (slotIdx === -99) return true;
             if (timeline.length === 0) return true;
@@ -782,32 +830,55 @@
             return songYear >= timeline[slotIdx - 1].year && songYear <= timeline[slotIdx].year;
         }
 
-        function resolvePlacement(playerId, slotIdx, boughtDirect) {
+        function revealPlacement(boughtDirect) {
+            if (roundState !== 'hitster-window' && roundState !== 'placing' && !boughtDirect) return;
             roundState = 'reveal';
             audio.pause();
             document.getElementById('judge-decision-box').style.display = 'none';
             document.getElementById('btn-skip-bad').style.display = 'none';
+            document.getElementById('btn-reveal-year').style.display = 'none';
 
-            const p = players.get(playerId);
-            const correct = isPlacementCorrect(p.timeline, slotIdx, activeSong.year);
+            const activeP = players.get(activePlacement.playerId);
+            const activeCorrect = isPlacementCorrect(activeP.timeline, activePlacement.slotIdx, activeSong.year);
+            let stealer = null;
 
-            if (correct) {
-                p.timeline.push({ ...activeSong });
-                p.timeline.sort((a, b) => a.year - b.year);
+            if (activeCorrect) {
+                activeP.timeline.push({ ...activeSong });
+                activeP.timeline.sort((a, b) => a.year - b.year);
                 play8BitSfx('win');
                 document.getElementById('judge-status-text').innerHTML = boughtDirect
-                    ? `🪙 ¡${p.name} compró la carta con 3 fichas! (${activeSong.year})`
-                    : `<span style="color:#4ade80;">✅ ¡${p.name} ACERTÓ EL AÑO (${activeSong.year})! +1 Carta</span>`;
+                    ? `🪙 ¡${activeP.name} compró la carta con 3 estrellas! (${activeSong.year})`
+                    : `<span style="color:#4ade80;">✅ ¡${activeP.name} ACERTÓ EL AÑO (${activeSong.year})! +1 Carta</span>`;
             } else {
-                play8BitSfx('fail');
-                document.getElementById('judge-status-text').innerHTML =
-                    `<span style="color:#f87171;">❌ ¡${p.name} FALLÓ EL AÑO! Era ${activeSong.year}</span>`;
+                // Revisar si algún retador de ¡HITSTER! acertó el hueco en la línea del tiempo del jugador en turno
+                const winningClaim = hitsterClaims.find(c => isPlacementCorrect(activeP.timeline, c.slotIdx, activeSong.year));
+                if (winningClaim) {
+                    stealer = players.get(winningClaim.challengerId);
+                    if (stealer) {
+                        stealer.timeline.push({ ...activeSong });
+                        stealer.timeline.sort((a, b) => a.year - b.year);
+                        play8BitSfx('win');
+                        document.getElementById('judge-status-text').innerHTML =
+                            `<span style="color:#fbbf24;">🚨 ¡HITSTER! ${stealer.name} robó la carta a ${activeP.name} (${activeSong.year})</span>`;
+                    }
+                } else {
+                    play8BitSfx('fail');
+                    document.getElementById('judge-status-text').innerHTML =
+                        `<span style="color:#f87171;">❌ ¡${activeP.name} FALLÓ EL AÑO! Nadie acertó. Era ${activeSong.year}</span>`;
+                }
             }
 
             players.forEach(pl => {
-                const participated = pl.id === playerId;
+                const isActive = pl.id === activeP.id;
+                const didChallenge = hitsterClaims.some(c => c.challengerId === pl.id);
+                const stoleSuccess = stealer && stealer.id === pl.id;
+                const stoleFail = didChallenge && !stoleSuccess;
+
                 client.publish(`hitster26/${roomCode}/to-ctrl/${pl.id}`, JSON.stringify({
-                    type: 'round-result', participated, correct: participated ? correct : false,
+                    type: 'round-result',
+                    participated: isActive,
+                    correct: isActive ? activeCorrect : false,
+                    stoleSuccess, stoleFail,
                     year: activeSong.year, title: activeSong.title, artist: activeSong.artist,
                     timeline: pl.timeline, tokens: pl.tokens
                 }));
@@ -815,12 +886,15 @@
 
             renderScoreboard();
 
-            if (p.timeline.length >= winTarget) {
-                setTimeout(() => showGameOver(p), 2200);
+            const winner = Array.from(players.values()).find(pl => pl.timeline.length >= winTarget);
+            if (winner) {
+                setTimeout(() => showGameOver(winner), 2200);
             } else {
                 document.getElementById('btn-next').style.display = 'inline-block';
             }
         }
+
+        document.getElementById('btn-reveal-year').onclick = () => revealPlacement(false);
 
         function renderScoreboard() {
             const lb = document.getElementById('lb-list');
@@ -851,7 +925,6 @@
             }));
         }
 
-        // Controles del Juez
         document.getElementById('btn-audio-toggle').onclick = () => {
             if (audio.paused) { audio.play().catch(() => {}); document.getElementById('btn-audio-toggle').textContent = '⏸️ PAUSAR'; }
             else { audio.pause(); document.getElementById('btn-audio-toggle').textContent = '▶ SONAR'; }
