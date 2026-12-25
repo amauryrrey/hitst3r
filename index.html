@@ -168,9 +168,8 @@
 
     <script src="https://cdn.jsdelivr.net/npm/mqtt@5.15.2/dist/mqtt.min.js"></script>
     <script>
-        const BROKER_URL = 'wss://broker.emqx.io:8084/mqtt';
+        const BROKER_URL = 'wss://broker.hivemq.com:8884/mqtt';
         const clientId = 'h_' + Math.random().toString(36).slice(2, 10);
-
         const setupScreen = document.getElementById('setup-screen');
         const playScreen = document.getElementById('play-screen');
         const statusMsg = document.getElementById('status-msg');
