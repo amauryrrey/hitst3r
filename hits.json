@@ -1,0 +1,4267 @@
+[
+  {
+    "title": "Hey Jude",
+    "artist": "The Beatles",
+    "year": 1968
+  },
+  {
+    "title": "El Triste",
+    "artist": "José José",
+    "year": 1970
+  },
+  {
+    "title": "Bohemian Rhapsody",
+    "artist": "Queen",
+    "year": 1975
+  },
+  {
+    "title": "Thriller",
+    "artist": "Michael Jackson",
+    "year": 1982
+  },
+  {
+    "title": "Querida",
+    "artist": "Juan Gabriel",
+    "year": 1984
+  },
+  {
+    "title": "La Incondicional",
+    "artist": "Luis Miguel",
+    "year": 1989
+  },
+  {
+    "title": "De Música Ligera",
+    "artist": "Soda Stereo",
+    "year": 1990
+  },
+  {
+    "title": "Como la Flor",
+    "artist": "Selena",
+    "year": 1992
+  },
+  {
+    "title": "Cómo Te Voy a Olvidar",
+    "artist": "Los Ángeles Azules",
+    "year": 1996
+  },
+  {
+    "title": "Eres",
+    "artist": "Café Tacvba",
+    "year": 2003
+  },
+  {
+    "title": "Gasolina",
+    "artist": "Daddy Yankee",
+    "year": 2004
+  },
+  {
+    "title": "Despacito",
+    "artist": "Luis Fonsi",
+    "year": 2017
+  },
+  {
+    "title": "Blinding Lights",
+    "artist": "The Weeknd",
+    "year": 2019
+  },
+  {
+    "title": "Tití Me Preguntó",
+    "artist": "Bad Bunny",
+    "year": 2022
+  },
+  {
+    "title": "Oops!...I Did It Again",
+    "artist": "Britney Spears",
+    "year": 2000
+  },
+  {
+    "title": "Dilemma",
+    "artist": "Nelly",
+    "year": 2002
+  },
+  {
+    "title": "Hung Up",
+    "artist": "Madonna",
+    "year": 2005
+  },
+  {
+    "title": "Since U Been Gone",
+    "artist": "Kelly Clarkson",
+    "year": 2004
+  },
+  {
+    "title": "We Belong Together",
+    "artist": "Mariah Carey",
+    "year": 2005
+  },
+  {
+    "title": "Lady Marmalade",
+    "artist": "Christina Aguilera",
+    "year": 2001
+  },
+  {
+    "title": "Yellow",
+    "artist": "Coldplay",
+    "year": 2000
+  },
+  {
+    "title": "Stronger",
+    "artist": "Britney Spears",
+    "year": 2000
+  },
+  {
+    "title": "Feel Good Inc.",
+    "artist": "Gorillaz",
+    "year": 2005
+  },
+  {
+    "title": "Sk8er Boi",
+    "artist": "Avril Lavigne",
+    "year": 2002
+  },
+  {
+    "title": "In the End",
+    "artist": "Linkin Park",
+    "year": 2001
+  },
+  {
+    "title": "Bring Me To Life",
+    "artist": "Evanescence",
+    "year": 2003
+  },
+  {
+    "title": "The Scientist",
+    "artist": "Coldplay",
+    "year": 2002
+  },
+  {
+    "title": "Without Me",
+    "artist": "Eminem",
+    "year": 2002
+  },
+  {
+    "title": "Promiscuous",
+    "artist": "Nelly Furtado",
+    "year": 2006
+  },
+  {
+    "title": "Numb",
+    "artist": "Linkin Park",
+    "year": 2003
+  },
+  {
+    "title": "Flashing Lights",
+    "artist": "Kanye West",
+    "year": 2007
+  },
+  {
+    "title": "Viva La Vida",
+    "artist": "Coldplay",
+    "year": 2008
+  },
+  {
+    "title": "Can't Stop",
+    "artist": "Red Hot Chili Peppers",
+    "year": 2003
+  },
+  {
+    "title": "Somewhere Only We Know",
+    "artist": "Keane",
+    "year": 2004
+  },
+  {
+    "title": "The Way I Are",
+    "artist": "Timbaland",
+    "year": 2007
+  },
+  {
+    "title": "Heartless",
+    "artist": "Kanye West",
+    "year": 2008
+  },
+  {
+    "title": "Walking On A Dream",
+    "artist": "Empire Of The Sun",
+    "year": 2008
+  },
+  {
+    "title": "Californication",
+    "artist": "Red Hot Chili Peppers",
+    "year": 1999
+  },
+  {
+    "title": "Toxic",
+    "artist": "Britney Spears",
+    "year": 2004
+  },
+  {
+    "title": "Fix You",
+    "artist": "Coldplay",
+    "year": 2005
+  },
+  {
+    "title": "Empire State Of Mind",
+    "artist": "JAY-Z",
+    "year": 2009
+  },
+  {
+    "title": "Bad Romance",
+    "artist": "Lady Gaga",
+    "year": 2009
+  },
+  {
+    "title": "SexyBack",
+    "artist": "Justin Timberlake",
+    "year": 2006
+  },
+  {
+    "title": "Sex on Fire",
+    "artist": "Kings of Leon",
+    "year": 2008
+  },
+  {
+    "title": "Clocks",
+    "artist": "Coldplay",
+    "year": 2002
+  },
+  {
+    "title": "What I've Done",
+    "artist": "Linkin Park",
+    "year": 2007
+  },
+  {
+    "title": "Don't Stop The Music",
+    "artist": "Rihanna",
+    "year": 2007
+  },
+  {
+    "title": "Low",
+    "artist": "Flo Rida",
+    "year": 2007
+  },
+  {
+    "title": "Gimme More",
+    "artist": "Britney Spears",
+    "year": 2007
+  },
+  {
+    "title": "The Real Slim Shady",
+    "artist": "Eminem",
+    "year": 2000
+  },
+  {
+    "title": "How You Remind Me",
+    "artist": "Nickelback",
+    "year": 2001
+  },
+  {
+    "title": "Maneater",
+    "artist": "Nelly Furtado",
+    "year": 2006
+  },
+  {
+    "title": "Poker Face",
+    "artist": "Lady Gaga",
+    "year": 2008
+  },
+  {
+    "title": "Till I Collapse",
+    "artist": "Eminem",
+    "year": 2002
+  },
+  {
+    "title": "Umbrella",
+    "artist": "Rihanna",
+    "year": 2007
+  },
+  {
+    "title": "TiK ToK",
+    "artist": "Kesha",
+    "year": 2009
+  },
+  {
+    "title": "Temperature",
+    "artist": "Sean Paul",
+    "year": 2005
+  },
+  {
+    "title": "Take Me Out",
+    "artist": "Franz Ferdinand",
+    "year": 2004
+  },
+  {
+    "title": "Hate It Or Love It",
+    "artist": "The Game",
+    "year": 2005
+  },
+  {
+    "title": "I Gotta Feeling",
+    "artist": "Black Eyed Peas",
+    "year": 2009
+  },
+  {
+    "title": "How to Save a Life",
+    "artist": "The Fray",
+    "year": 2005
+  },
+  {
+    "title": "If I Ain't Got You",
+    "artist": "Alicia Keys",
+    "year": 2004
+  },
+  {
+    "title": "Say It Right",
+    "artist": "Nelly Furtado",
+    "year": 2006
+  },
+  {
+    "title": "Hey Ya!",
+    "artist": "Outkast",
+    "year": 2003
+  },
+  {
+    "title": "One Last Breath",
+    "artist": "Creed",
+    "year": 2001
+  },
+  {
+    "title": "All Falls Down",
+    "artist": "Kanye West",
+    "year": 2004
+  },
+  {
+    "title": "In Da Club",
+    "artist": "50 Cent",
+    "year": 2003
+  },
+  {
+    "title": "Back To Black",
+    "artist": "Amy Winehouse",
+    "year": 2006
+  },
+  {
+    "title": "Ms. Jackson",
+    "artist": "Outkast",
+    "year": 2000
+  },
+  {
+    "title": "Chasing Cars",
+    "artist": "Snow Patrol",
+    "year": 2006
+  },
+  {
+    "title": "Just Dance",
+    "artist": "Lady Gaga",
+    "year": 2008
+  },
+  {
+    "title": "Replay",
+    "artist": "Iyaz",
+    "year": 2009
+  },
+  {
+    "title": "Family Affair",
+    "artist": "Mary J. Blige",
+    "year": 2001
+  },
+  {
+    "title": "Right Round",
+    "artist": "Flo Rida",
+    "year": 2009
+  },
+  {
+    "title": "Stronger",
+    "artist": "Kanye West",
+    "year": 2007
+  },
+  {
+    "title": "Kids",
+    "artist": "MGMT",
+    "year": 2005
+  },
+  {
+    "title": "Teenage Dirtbag",
+    "artist": "Wheatus",
+    "year": 2000
+  },
+  {
+    "title": "Rock Your Body",
+    "artist": "Justin Timberlake",
+    "year": 2003
+  },
+  {
+    "title": "Pump It",
+    "artist": "Black Eyed Peas",
+    "year": 2005
+  },
+  {
+    "title": "Disturbia",
+    "artist": "Rihanna",
+    "year": 2008
+  },
+  {
+    "title": "Kryptonite",
+    "artist": "3 Doors Down",
+    "year": 2000
+  },
+  {
+    "title": "It Wasn't Me",
+    "artist": "Shaggy",
+    "year": 2000
+  },
+  {
+    "title": "Party In The U.S.A.",
+    "artist": "Miley Cyrus",
+    "year": 2009
+  },
+  {
+    "title": "Crazy",
+    "artist": "Gnarls Barkley",
+    "year": 2006
+  },
+  {
+    "title": "Candy Shop",
+    "artist": "50 Cent",
+    "year": 2005
+  },
+  {
+    "title": "Use Somebody",
+    "artist": "Kings of Leon",
+    "year": 2008
+  },
+  {
+    "title": "Stan",
+    "artist": "Eminem",
+    "year": 2000
+  },
+  {
+    "title": "My Boo",
+    "artist": "Usher",
+    "year": 2004
+  },
+  {
+    "title": "Forever",
+    "artist": "Chris Brown",
+    "year": 2008
+  },
+  {
+    "title": "Wake Me up When September Ends",
+    "artist": "Green Day",
+    "year": 2005
+  },
+  {
+    "title": "Dog Days Are Over",
+    "artist": "Florence + The Machine",
+    "year": 2009
+  },
+  {
+    "title": "Meet Me Halfway",
+    "artist": "Black Eyed Peas",
+    "year": 2009
+  },
+  {
+    "title": "Kiss Me Thru The Phone",
+    "artist": "Soulja Boy",
+    "year": 2008
+  },
+  {
+    "title": "Lose Yourself",
+    "artist": "Eminem",
+    "year": 2002
+  },
+  {
+    "title": "Beautiful Girls",
+    "artist": "Sean Kingston",
+    "year": 2007
+  },
+  {
+    "title": "Island In The Sun",
+    "artist": "Weezer",
+    "year": 2001
+  },
+  {
+    "title": "The Next Episode",
+    "artist": "Dr. Dre",
+    "year": 2000
+  },
+  {
+    "title": "Dani California",
+    "artist": "Red Hot Chili Peppers",
+    "year": 2006
+  },
+  {
+    "title": "The Middle",
+    "artist": "Jimmy Eat World",
+    "year": 2001
+  },
+  {
+    "title": "Welcome to the Black Parade",
+    "artist": "My Chemical Romance",
+    "year": 2006
+  },
+  {
+    "title": "Wherever You Will Go",
+    "artist": "The Calling",
+    "year": 2001
+  },
+  {
+    "title": "Here Without You",
+    "artist": "3 Doors Down",
+    "year": 2003
+  },
+  {
+    "title": "Put Your Records On",
+    "artist": "Corinne Bailey Rae",
+    "year": 2006
+  },
+  {
+    "title": "Womanizer",
+    "artist": "Britney Spears",
+    "year": 2008
+  },
+  {
+    "title": "Run This Town",
+    "artist": "JAY-Z",
+    "year": 2009
+  },
+  {
+    "title": "Paparazzi",
+    "artist": "Lady Gaga",
+    "year": 2009
+  },
+  {
+    "title": "Clint Eastwood",
+    "artist": "Gorillaz",
+    "year": 2001
+  },
+  {
+    "title": "Angel",
+    "artist": "Shaggy",
+    "year": 2001
+  },
+  {
+    "title": "By the Way",
+    "artist": "Red Hot Chili Peppers",
+    "year": 2002
+  },
+  {
+    "title": "P.I.M.P.",
+    "artist": "50 Cent",
+    "year": 2003
+  },
+  {
+    "title": "Hey There Delilah",
+    "artist": "Plain White T's",
+    "year": 2006
+  },
+  {
+    "title": "With You",
+    "artist": "Chris Brown",
+    "year": 2007
+  },
+  {
+    "title": "Gold Digger",
+    "artist": "Kanye West",
+    "year": 2005
+  },
+  {
+    "title": "Pon de Replay",
+    "artist": "Rihanna",
+    "year": 2005
+  },
+  {
+    "title": "Thnks fr th Mmrs",
+    "artist": "Fall Out Boy",
+    "year": 2007
+  },
+  {
+    "title": "Fallin'",
+    "artist": "Alicia Keys",
+    "year": 2001
+  },
+  {
+    "title": "Can't Get You out of My Head",
+    "artist": "Kylie Minogue",
+    "year": 2001
+  },
+  {
+    "title": "What Goes Around.../...Comes Around",
+    "artist": "Justin Timberlake",
+    "year": 2006
+  },
+  {
+    "title": "Sugar, We're Goin Down",
+    "artist": "Fall Out Boy",
+    "year": 2005
+  },
+  {
+    "title": "Because Of You",
+    "artist": "Ne-Yo",
+    "year": 2007
+  },
+  {
+    "title": "Electric Feel",
+    "artist": "MGMT",
+    "year": 2007
+  },
+  {
+    "title": "Fireflies",
+    "artist": "Owl City",
+    "year": 2009
+  },
+  {
+    "title": "Rude Boy",
+    "artist": "Rihanna",
+    "year": 2009
+  },
+  {
+    "title": "Behind Blue Eyes",
+    "artist": "Limp Bizkit",
+    "year": 2003
+  },
+  {
+    "title": "Ride Wit Me",
+    "artist": "Nelly, City Spud",
+    "year": 2001
+  },
+  {
+    "title": "Butterfly",
+    "artist": "Crazy Town",
+    "year": 1999
+  },
+  {
+    "title": "Crazy In Love",
+    "artist": "Beyoncé, JAY-Z",
+    "year": 2003
+  },
+  {
+    "title": "Everybody's Changing",
+    "artist": "Keane",
+    "year": 2004
+  },
+  {
+    "title": "When You Were Young",
+    "artist": "The Killers",
+    "year": 2006
+  },
+  {
+    "title": "The Pretender",
+    "artist": "Foo Fighters",
+    "year": 2007
+  },
+  {
+    "title": "Bleeding Love",
+    "artist": "Leona Lewis",
+    "year": 2007
+  },
+  {
+    "title": "You Found Me",
+    "artist": "The Fray",
+    "year": 2008
+  },
+  {
+    "title": "Uprising",
+    "artist": "Muse",
+    "year": 2009
+  },
+  {
+    "title": "Dance, Dance",
+    "artist": "Fall Out Boy",
+    "year": 2005
+  },
+  {
+    "title": "Give It To Me",
+    "artist": "Timbaland, Justin Timberlake, Nelly Furtado",
+    "year": 2007
+  },
+  {
+    "title": "Naive",
+    "artist": "The Kooks",
+    "year": 2006
+  },
+  {
+    "title": "Dancing in the Moonlight",
+    "artist": "Toploader",
+    "year": 2000
+  },
+  {
+    "title": "Feel",
+    "artist": "Robbie Williams",
+    "year": 2002
+  },
+  {
+    "title": "Whenever, Wherever",
+    "artist": "Shakira",
+    "year": 2001
+  },
+  {
+    "title": "Hot N Cold",
+    "artist": "Katy Perry",
+    "year": 2008
+  },
+  {
+    "title": "Call on Me",
+    "artist": "Eric Prydz",
+    "year": 2004
+  },
+  {
+    "title": "Starlight",
+    "artist": "Muse",
+    "year": 2006
+  },
+  {
+    "title": "Girlfriend",
+    "artist": "Avril Lavigne",
+    "year": 2007
+  },
+  {
+    "title": "Hot In Herre",
+    "artist": "Nelly",
+    "year": 2002
+  },
+  {
+    "title": "Savior",
+    "artist": "Rise Against",
+    "year": 2008
+  },
+  {
+    "title": "My Immortal",
+    "artist": "Evanescence",
+    "year": 2003
+  },
+  {
+    "title": "Live Your Life",
+    "artist": "T.I., Rihanna",
+    "year": 2008
+  },
+  {
+    "title": "I'm with You",
+    "artist": "Avril Lavigne",
+    "year": 2002
+  },
+  {
+    "title": "What's Luv?",
+    "artist": "Fat Joe, Ja Rule, Ashanti",
+    "year": 2002
+  },
+  {
+    "title": "Let Me Blow Ya Mind",
+    "artist": "Eve, Gwen Stefani",
+    "year": 2001
+  },
+  {
+    "title": "21 Guns",
+    "artist": "Green Day",
+    "year": 2009
+  },
+  {
+    "title": "Run It!",
+    "artist": "Chris Brown, Juelz Santana",
+    "year": 2005
+  },
+  {
+    "title": "You've Got The Love",
+    "artist": "Florence + The Machine",
+    "year": 2009
+  },
+  {
+    "title": "4 Minutes",
+    "artist": "Madonna, Justin Timberlake, Timbaland",
+    "year": 2008
+  },
+  {
+    "title": "Cry Me a River",
+    "artist": "Justin Timberlake",
+    "year": 2002
+  },
+  {
+    "title": "Human",
+    "artist": "The Killers",
+    "year": 2008
+  },
+  {
+    "title": "Whatever You Like",
+    "artist": "T.I.",
+    "year": 2008
+  },
+  {
+    "title": "You're Beautiful",
+    "artist": "James Blunt",
+    "year": 2004
+  },
+  {
+    "title": "Let Me Love You",
+    "artist": "Mario",
+    "year": 2004
+  },
+  {
+    "title": "We Be Burnin' - Legalize It",
+    "artist": "Sean Paul",
+    "year": 2005
+  },
+  {
+    "title": "Schüttel deinen Speck",
+    "artist": "Peter Fox",
+    "year": 2008
+  },
+  {
+    "title": "Relax, Take It Easy",
+    "artist": "MIKA",
+    "year": 2007
+  },
+  {
+    "title": "Me Gustas Tu",
+    "artist": "Manu Chao",
+    "year": 2001
+  },
+  {
+    "title": "SexyBack (feat. Timbaland)",
+    "artist": "Justin Timberlake",
+    "year": 2006
+  },
+  {
+    "title": "5, 6, 7, 8",
+    "artist": "Steps",
+    "year": 2001
+  },
+  {
+    "title": "One More Time - Radio Edit",
+    "artist": "Daft Punk",
+    "year": 2002
+  },
+  {
+    "title": "Put Your Hands Up For Detroit - Radio Edit",
+    "artist": "Fedde Le Grand",
+    "year": 2006
+  },
+  {
+    "title": "I Kissed A Girl",
+    "artist": "Katy Perry",
+    "year": 2008
+  },
+  {
+    "title": "Kiss (When The Sun Don’t Shine)",
+    "artist": "Vengaboys",
+    "year": 2000
+  },
+  {
+    "title": "Love Generation",
+    "artist": "Bob Sinclar",
+    "year": 2005
+  },
+  {
+    "title": "Low (feat. T-Pain)",
+    "artist": "Flo Rida",
+    "year": 2008
+  },
+  {
+    "title": "Like a Prayer",
+    "artist": "MadHouse",
+    "year": 2000
+  },
+  {
+    "title": "Round Round",
+    "artist": "Sugababes",
+    "year": 2002
+  },
+  {
+    "title": "Candyman",
+    "artist": "Christina Aguilera",
+    "year": 2006
+  },
+  {
+    "title": "A Dios Le Pido",
+    "artist": "Juanes",
+    "year": 2002
+  },
+  {
+    "title": "Mr. Brightside",
+    "artist": "The Killers",
+    "year": 2003
+  },
+  {
+    "title": "Bootylicious",
+    "artist": "Destiny's Child",
+    "year": 2001
+  },
+  {
+    "title": "Spinning Around",
+    "artist": "Kylie Minogue",
+    "year": 2000
+  },
+  {
+    "title": "SOS",
+    "artist": "Rihanna",
+    "year": 2005
+  },
+  {
+    "title": "Let's Get It Started - Spike Mix",
+    "artist": "Black Eyed Peas",
+    "year": 2006
+  },
+  {
+    "title": "Single Ladies (Put a Ring on It)",
+    "artist": "Beyoncé",
+    "year": 2008
+  },
+  {
+    "title": "So Yesterday",
+    "artist": "Hilary Duff",
+    "year": 2005
+  },
+  {
+    "title": "Beep",
+    "artist": "The Pussycat Dolls",
+    "year": 2005
+  },
+  {
+    "title": "Pump It Up! - Radio Edit",
+    "artist": "Danzel",
+    "year": 2004
+  },
+  {
+    "title": "Played-A-Live (The Bongo Song)",
+    "artist": "Safri Duo",
+    "year": 2000
+  },
+  {
+    "title": "Don't Stop Movin'",
+    "artist": "S Club",
+    "year": 2001
+  },
+  {
+    "title": "Harder, Better, Faster, Stronger",
+    "artist": "Daft Punk",
+    "year": 2001
+  },
+  {
+    "title": "Daddy DJ",
+    "artist": "Daddy DJ",
+    "year": 2000
+  },
+  {
+    "title": "Sound Of The Underground",
+    "artist": "Girls Aloud",
+    "year": 2002
+  },
+  {
+    "title": "Accidentally In Love",
+    "artist": "Counting Crows",
+    "year": 2004
+  },
+  {
+    "title": "Fascination",
+    "artist": "Alphabeat",
+    "year": 2007
+  },
+  {
+    "title": "Destination Calabria (Feat. Crystal Waters) - Original Radio Edit",
+    "artist": "Alex Gaudino",
+    "year": 2007
+  },
+  {
+    "title": "Kylie",
+    "artist": "Akcent",
+    "year": 2005
+  },
+  {
+    "title": "The Spirit of the Hawk",
+    "artist": "Rednex",
+    "year": 2000
+  },
+  {
+    "title": "Love Comes Again",
+    "artist": "Tiësto",
+    "year": 2004
+  },
+  {
+    "title": "Supergirl",
+    "artist": "Reamonn",
+    "year": 2000
+  },
+  {
+    "title": "Underneath Your Clothes",
+    "artist": "Shakira",
+    "year": 2001
+  },
+  {
+    "title": "Dreamer",
+    "artist": "Ozzy Osbourne",
+    "year": 2001
+  },
+  {
+    "title": "World of Our Own",
+    "artist": "Westlife",
+    "year": 2001
+  },
+  {
+    "title": "A New Day Has Come",
+    "artist": "Céline Dion",
+    "year": 2002
+  },
+  {
+    "title": "Powerless (Say What You Want)",
+    "artist": "Nelly Furtado",
+    "year": 2003
+  },
+  {
+    "title": "Living To Love You",
+    "artist": "Sarah Connor",
+    "year": 2004
+  },
+  {
+    "title": "Bad Day",
+    "artist": "Daniel Powter",
+    "year": 2005
+  },
+  {
+    "title": "Nine Million Bicycles",
+    "artist": "Katie Melua",
+    "year": 2005
+  },
+  {
+    "title": "You Never Walk Alone",
+    "artist": "Mathou",
+    "year": 2006
+  },
+  {
+    "title": "Patience",
+    "artist": "Take That",
+    "year": 2006
+  },
+  {
+    "title": "Apologize",
+    "artist": "Timbaland",
+    "year": 2006
+  },
+  {
+    "title": "Fairytale Gone Bad",
+    "artist": "Sunrise Avenue",
+    "year": 2006
+  },
+  {
+    "title": "Almost Lover",
+    "artist": "A Fine Frenzy",
+    "year": 2007
+  },
+  {
+    "title": "Run",
+    "artist": "Leona Lewis",
+    "year": 2008
+  },
+  {
+    "title": "Heavy Cross",
+    "artist": "Gossip",
+    "year": 2009
+  },
+  {
+    "title": "Alejandro",
+    "artist": "Lady Gaga",
+    "year": 2009
+  },
+  {
+    "title": "A Night Like This",
+    "artist": "Caro Emerald",
+    "year": 2009
+  },
+  {
+    "title": "Foot Of The Mountain",
+    "artist": "a-ha",
+    "year": 2009
+  },
+  {
+    "title": "I'm Outta Love",
+    "artist": "Anastacia",
+    "year": 2000
+  },
+  {
+    "title": "Bye Bye Bye",
+    "artist": "*NSYNC",
+    "year": 2000
+  },
+  {
+    "title": "Forever in Love",
+    "artist": "Sylver",
+    "year": 2001
+  },
+  {
+    "title": "She's Got That Light",
+    "artist": "Orange Blue",
+    "year": 2002
+  },
+  {
+    "title": "Complicated",
+    "artist": "Avril Lavigne",
+    "year": 2002
+  },
+  {
+    "title": "A Thousand Miles",
+    "artist": "Vanessa Carlton",
+    "year": 2002
+  },
+  {
+    "title": "Free Like the Wind",
+    "artist": "Alexander Klaws",
+    "year": 2003
+  },
+  {
+    "title": "White Flag",
+    "artist": "Dido",
+    "year": 2003
+  },
+  {
+    "title": "Music Is The Key",
+    "artist": "Sarah Connor",
+    "year": 2003
+  },
+  {
+    "title": "From Paris to Berlin",
+    "artist": "Infernal",
+    "year": 2004
+  },
+  {
+    "title": "I Believe",
+    "artist": "Joana Zimmer",
+    "year": 2005
+  },
+  {
+    "title": "First Day of My Life",
+    "artist": "Melanie C",
+    "year": 2005
+  },
+  {
+    "title": "I Don't Feel Like Dancin'",
+    "artist": "Scissor Sisters",
+    "year": 2006
+  },
+  {
+    "title": "Hips Don't Lie",
+    "artist": "Shakira",
+    "year": 2006
+  },
+  {
+    "title": "Soulmate",
+    "artist": "Natasha Bedingfield",
+    "year": 2007
+  },
+  {
+    "title": "Ruby",
+    "artist": "Kaiser Chiefs",
+    "year": 2007
+  },
+  {
+    "title": "Summer Love",
+    "artist": "Mark Medlock",
+    "year": 2007
+  },
+  {
+    "title": "This Is The Life",
+    "artist": "Amy Macdonald",
+    "year": 2007
+  },
+  {
+    "title": "Ayo Technology",
+    "artist": "Milow",
+    "year": 2008
+  },
+  {
+    "title": "Black Saturday",
+    "artist": "Mando Diao",
+    "year": 2009
+  },
+  {
+    "title": "My Life Would Suck Without You",
+    "artist": "Kelly Clarkson",
+    "year": 2009
+  },
+  {
+    "title": "Amazing",
+    "artist": "INNA",
+    "year": 2009
+  },
+  {
+    "title": "Break Your Heart",
+    "artist": "Taio Cruz",
+    "year": 2009
+  },
+  {
+    "title": "Not Fair",
+    "artist": "Lily Allen",
+    "year": 2009
+  },
+  {
+    "title": "Gimme! Gimme! Gimme! (A Man After Midnight)",
+    "artist": "ABBA",
+    "year": 1979
+  },
+  {
+    "title": "Rock with You",
+    "artist": "Michael Jackson",
+    "year": 1979
+  },
+  {
+    "title": "Dreams",
+    "artist": "Fleetwood Mac",
+    "year": 1977
+  },
+  {
+    "title": "September",
+    "artist": "Earth, Wind & Fire",
+    "year": 1978
+  },
+  {
+    "title": "Voulez-Vous",
+    "artist": "ABBA",
+    "year": 1979
+  },
+  {
+    "title": "Have You Ever Seen The Rain",
+    "artist": "Creedence Clearwater Revival",
+    "year": 1971
+  },
+  {
+    "title": "Highway to Hell",
+    "artist": "AC/DC",
+    "year": 1979
+  },
+  {
+    "title": "The Chain",
+    "artist": "Fleetwood Mac",
+    "year": 1977
+  },
+  {
+    "title": "Don't Stop 'Til You Get Enough",
+    "artist": "Michael Jackson",
+    "year": 1979
+  },
+  {
+    "title": "Dancing Queen",
+    "artist": "ABBA",
+    "year": 1976
+  },
+  {
+    "title": "Young Hearts Run Free",
+    "artist": "Candi Staton",
+    "year": 1976
+  },
+  {
+    "title": "I Was Made For Lovin' You",
+    "artist": "KISS",
+    "year": 1979
+  },
+  {
+    "title": "Landslide",
+    "artist": "Fleetwood Mac",
+    "year": 1975
+  },
+  {
+    "title": "Sultans Of Swing",
+    "artist": "Dire Straits",
+    "year": 1978
+  },
+  {
+    "title": "Piano Man",
+    "artist": "Billy Joel",
+    "year": 1973
+  },
+  {
+    "title": "A Horse with No Name",
+    "artist": "America",
+    "year": 1971
+  },
+  {
+    "title": "Don't Stop Me Now",
+    "artist": "Queen",
+    "year": 1978
+  },
+  {
+    "title": "Boys Don't Cry",
+    "artist": "The Cure",
+    "year": 1979
+  },
+  {
+    "title": "Ain't No Sunshine",
+    "artist": "Bill Withers",
+    "year": 1971
+  },
+  {
+    "title": "Vienna",
+    "artist": "Billy Joel",
+    "year": 1977
+  },
+  {
+    "title": "Rocket Man (I Think It's Going To Be A Long, Long Time)",
+    "artist": "Elton John",
+    "year": 1972
+  },
+  {
+    "title": "More Than a Feeling",
+    "artist": "Boston",
+    "year": 1976
+  },
+  {
+    "title": "Another Brick in the Wall, Pt. 2",
+    "artist": "Pink Floyd",
+    "year": 1979
+  },
+  {
+    "title": "Go Your Own Way",
+    "artist": "Fleetwood Mac",
+    "year": 1976
+  },
+  {
+    "title": "Sweet Home Alabama",
+    "artist": "Lynyrd Skynyrd",
+    "year": 1974
+  },
+  {
+    "title": "Mr. Blue Sky",
+    "artist": "Electric Light Orchestra",
+    "year": 1977
+  },
+  {
+    "title": "Knockin' On Heaven's Door",
+    "artist": "Bob Dylan",
+    "year": 1973
+  },
+  {
+    "title": "American Pie",
+    "artist": "Don McLean",
+    "year": 1971
+  },
+  {
+    "title": "Come and Get Your Love",
+    "artist": "Redbone",
+    "year": 1973
+  },
+  {
+    "title": "Boogie Wonderland (with The Emotions)",
+    "artist": "Earth, Wind & Fire",
+    "year": 1979
+  },
+  {
+    "title": "How Deep Is Your Love",
+    "artist": "Bee Gees",
+    "year": 1977
+  },
+  {
+    "title": "Take It Easy",
+    "artist": "Eagles",
+    "year": 1972
+  },
+  {
+    "title": "Starman",
+    "artist": "David Bowie",
+    "year": 1972
+  },
+  {
+    "title": "Lovely Day",
+    "artist": "Bill Withers",
+    "year": 1977
+  },
+  {
+    "title": "T.N.T.",
+    "artist": "AC/DC",
+    "year": 1975
+  },
+  {
+    "title": "Blame It on the Boogie",
+    "artist": "The Jacksons",
+    "year": 1978
+  },
+  {
+    "title": "Don't Go Breaking My Heart",
+    "artist": "Elton John",
+    "year": 1976
+  },
+  {
+    "title": "\"Heroes\"",
+    "artist": "David Bowie",
+    "year": 1977
+  },
+  {
+    "title": "Listen to the Music",
+    "artist": "The Doobie Brothers",
+    "year": 1972
+  },
+  {
+    "title": "Dust in the Wind",
+    "artist": "Kansas",
+    "year": 1977
+  },
+  {
+    "title": "Is This Love",
+    "artist": "Bob Marley & The Wailers",
+    "year": 1978
+  },
+  {
+    "title": "Ventura Highway",
+    "artist": "America",
+    "year": 1972
+  },
+  {
+    "title": "Let It Be",
+    "artist": "The Beatles",
+    "year": 1970
+  },
+  {
+    "title": "Your Song",
+    "artist": "Elton John",
+    "year": 1970
+  },
+  {
+    "title": "Message In A Bottle",
+    "artist": "The Police",
+    "year": 1979
+  },
+  {
+    "title": "Mamma Mia",
+    "artist": "ABBA",
+    "year": 1975
+  },
+  {
+    "title": "Right Down the Line",
+    "artist": "Gerry Rafferty",
+    "year": 1978
+  },
+  {
+    "title": "Immigrant Song",
+    "artist": "Led Zeppelin",
+    "year": 1970
+  },
+  {
+    "title": "Tiny Dancer",
+    "artist": "Elton John",
+    "year": 1971
+  },
+  {
+    "title": "I'm Not In Love",
+    "artist": "10cc",
+    "year": 1975
+  },
+  {
+    "title": "If You Leave Me Now",
+    "artist": "Chicago",
+    "year": 1976
+  },
+  {
+    "title": "We Will Rock You",
+    "artist": "Queen",
+    "year": 1977
+  },
+  {
+    "title": "Beast Of Burden",
+    "artist": "The Rolling Stones",
+    "year": 1978
+  },
+  {
+    "title": "Bennie And The Jets",
+    "artist": "Elton John",
+    "year": 1973
+  },
+  {
+    "title": "Imagine",
+    "artist": "John Lennon",
+    "year": 1971
+  },
+  {
+    "title": "Stuck In The Middle With You",
+    "artist": "Stealers Wheel",
+    "year": 1972
+  },
+  {
+    "title": "You're So Vain",
+    "artist": "Carly Simon",
+    "year": 1972
+  },
+  {
+    "title": "Crazy Little Thing Called Love",
+    "artist": "Queen",
+    "year": 1979
+  },
+  {
+    "title": "Take A Chance On Me",
+    "artist": "ABBA",
+    "year": 1977
+  },
+  {
+    "title": "What a Fool Believes",
+    "artist": "The Doobie Brothers",
+    "year": 1978
+  },
+  {
+    "title": "Da Ya Think I'm Sexy?",
+    "artist": "Rod Stewart",
+    "year": 1978
+  },
+  {
+    "title": "Brandy (You're a Fine Girl)",
+    "artist": "Looking Glass",
+    "year": 1972
+  },
+  {
+    "title": "One of These Nights",
+    "artist": "Eagles",
+    "year": 1975
+  },
+  {
+    "title": "Burning Love",
+    "artist": "Elvis Presley",
+    "year": 1972
+  },
+  {
+    "title": "The Joker",
+    "artist": "Steve Miller Band",
+    "year": 1973
+  },
+  {
+    "title": "(Don't Fear) The Reaper",
+    "artist": "Blue Öyster Cult",
+    "year": 1976
+  },
+  {
+    "title": "Don't Bring Me Down",
+    "artist": "Electric Light Orchestra",
+    "year": 1979
+  },
+  {
+    "title": "Old Time Rock & Roll",
+    "artist": "Bob Seger",
+    "year": 1978
+  },
+  {
+    "title": "Layla",
+    "artist": "Derek & The Dominos",
+    "year": 1970
+  },
+  {
+    "title": "Let's Stay Together",
+    "artist": "Al Green",
+    "year": 1971
+  },
+  {
+    "title": "Long Train Runnin'",
+    "artist": "The Doobie Brothers",
+    "year": 1973
+  },
+  {
+    "title": "Escape (The Pina Colada Song)",
+    "artist": "Rupert Holmes",
+    "year": 1979
+  },
+  {
+    "title": "She's Always a Woman",
+    "artist": "Billy Joel",
+    "year": 1977
+  },
+  {
+    "title": "I'll Be There",
+    "artist": "The Jackson 5",
+    "year": 1970
+  },
+  {
+    "title": "Miss You",
+    "artist": "The Rolling Stones",
+    "year": 1978
+  },
+  {
+    "title": "Somebody To Love",
+    "artist": "Queen",
+    "year": 1976
+  },
+  {
+    "title": "Hooked On A Feeling",
+    "artist": "Blue Swede",
+    "year": 1973
+  },
+  {
+    "title": "My Life",
+    "artist": "Billy Joel",
+    "year": 1978
+  },
+  {
+    "title": "ABC",
+    "artist": "The Jackson 5",
+    "year": 1970
+  },
+  {
+    "title": "Born to Be Alive",
+    "artist": "Patrick Hernandez",
+    "year": 1978
+  },
+  {
+    "title": "Don't Stop",
+    "artist": "Fleetwood Mac",
+    "year": 1977
+  },
+  {
+    "title": "You Sexy Thing",
+    "artist": "Hot Chocolate",
+    "year": 1975
+  },
+  {
+    "title": "Play That Funky Music",
+    "artist": "Wild Cherry",
+    "year": 1976
+  },
+  {
+    "title": "Wuthering Heights",
+    "artist": "Kate Bush",
+    "year": 1978
+  },
+  {
+    "title": "Baker Street",
+    "artist": "Gerry Rafferty",
+    "year": 1978
+  },
+  {
+    "title": "Lean on Me",
+    "artist": "Bill Withers",
+    "year": 1972
+  },
+  {
+    "title": "Wild Horses",
+    "artist": "The Rolling Stones",
+    "year": 1971
+  },
+  {
+    "title": "Everything I Own",
+    "artist": "Bread",
+    "year": 1972
+  },
+  {
+    "title": "Killing Me Softly With His Song",
+    "artist": "Roberta Flack",
+    "year": 1973
+  },
+  {
+    "title": "What You Won't Do for Love",
+    "artist": "Bobby Caldwell",
+    "year": 1978
+  },
+  {
+    "title": "Love Grows (Where My Rosemary Goes)",
+    "artist": "Edison Lighthouse",
+    "year": 1970
+  },
+  {
+    "title": "Barracuda",
+    "artist": "Heart",
+    "year": 1977
+  },
+  {
+    "title": "The Passenger",
+    "artist": "Iggy Pop",
+    "year": 1977
+  },
+  {
+    "title": "Hopelessly Devoted To You",
+    "artist": "Olivia Newton-John",
+    "year": 1978
+  },
+  {
+    "title": "Riders on the Storm",
+    "artist": "The Doors",
+    "year": 1971
+  },
+  {
+    "title": "Sir Duke",
+    "artist": "Stevie Wonder",
+    "year": 1976
+  },
+  {
+    "title": "Black Betty",
+    "artist": "Ram Jam",
+    "year": 1977
+  },
+  {
+    "title": "Cold as Ice",
+    "artist": "Foreigner",
+    "year": 1977
+  },
+  {
+    "title": "You're The One That I Want",
+    "artist": "John Travolta",
+    "year": 1978
+  },
+  {
+    "title": "Low Rider",
+    "artist": "War",
+    "year": 1975
+  },
+  {
+    "title": "Ring My Bell",
+    "artist": "Anita Ward",
+    "year": 1979
+  },
+  {
+    "title": "This Will Be (An Everlasting Love)",
+    "artist": "Natalie Cole",
+    "year": 1975
+  },
+  {
+    "title": "Angie",
+    "artist": "The Rolling Stones",
+    "year": 1973
+  },
+  {
+    "title": "Stayin' Alive",
+    "artist": "Bee Gees",
+    "year": 1977
+  },
+  {
+    "title": "Life in the Fast Lane",
+    "artist": "Eagles",
+    "year": 1976
+  },
+  {
+    "title": "50 Ways to Leave Your Lover",
+    "artist": "Paul Simon",
+    "year": 1975
+  },
+  {
+    "title": "Video Killed The Radio Star",
+    "artist": "The Buggles",
+    "year": 1979
+  },
+  {
+    "title": "Born to Run",
+    "artist": "Bruce Springsteen",
+    "year": 1975
+  },
+  {
+    "title": "Just the Way You Are",
+    "artist": "Billy Joel",
+    "year": 1977
+  },
+  {
+    "title": "Jolene",
+    "artist": "Dolly Parton",
+    "year": 1973
+  },
+  {
+    "title": "Band On The Run",
+    "artist": "Paul McCartney",
+    "year": 1973
+  },
+  {
+    "title": "Midnight Train to Georgia",
+    "artist": "Gladys Knight & The Pips",
+    "year": 1973
+  },
+  {
+    "title": "My Sharona",
+    "artist": "The Knack",
+    "year": 1979
+  },
+  {
+    "title": "Wonderful Tonight",
+    "artist": "Eric Clapton",
+    "year": 1977
+  },
+  {
+    "title": "Summer Nights",
+    "artist": "John Travolta",
+    "year": 1978
+  },
+  {
+    "title": "Hot Stuff",
+    "artist": "Donna Summer",
+    "year": 1979
+  },
+  {
+    "title": "Always On My Mind",
+    "artist": "Elvis Presley",
+    "year": 1972
+  },
+  {
+    "title": "I'd Love You to Want Me",
+    "artist": "Lobo",
+    "year": 1972
+  },
+  {
+    "title": "Love Really Hurts Without You",
+    "artist": "Billy Ocean",
+    "year": 1976
+  },
+  {
+    "title": "Walk On the Wild Side",
+    "artist": "Lou Reed",
+    "year": 1972
+  },
+  {
+    "title": "Sunny",
+    "artist": "Boney M.",
+    "year": 1976
+  },
+  {
+    "title": "Renegade",
+    "artist": "Styx",
+    "year": 1978
+  },
+  {
+    "title": "Superstition",
+    "artist": "Stevie Wonder",
+    "year": 1972
+  },
+  {
+    "title": "Copacabana (At the Copa)",
+    "artist": "Barry Manilow",
+    "year": 1978
+  },
+  {
+    "title": "Tired of Being Alone",
+    "artist": "Al Green",
+    "year": 1971
+  },
+  {
+    "title": "Livin' Thing",
+    "artist": "Electric Light Orchestra",
+    "year": 1976
+  },
+  {
+    "title": "Baba O'Riley",
+    "artist": "The Who",
+    "year": 1971
+  },
+  {
+    "title": "Maggie May",
+    "artist": "Rod Stewart",
+    "year": 1971
+  },
+  {
+    "title": "Our House",
+    "artist": "Crosby, Stills, Nash & Young",
+    "year": 1970
+  },
+  {
+    "title": "London Calling",
+    "artist": "The Clash",
+    "year": 1979
+  },
+  {
+    "title": "Life on Mars?",
+    "artist": "David Bowie",
+    "year": 1971
+  },
+  {
+    "title": "The Boys Are Back In Town",
+    "artist": "Thin Lizzy",
+    "year": 1976
+  },
+  {
+    "title": "The Logical Song",
+    "artist": "Supertramp",
+    "year": 1979
+  },
+  {
+    "title": "Georgy Porgy",
+    "artist": "TOTO",
+    "year": 1978
+  },
+  {
+    "title": "Tragedy",
+    "artist": "Bee Gees",
+    "year": 1979
+  },
+  {
+    "title": "We Are Family",
+    "artist": "Sister Sledge",
+    "year": 1979
+  },
+  {
+    "title": "Yesterday Once More",
+    "artist": "Carpenters",
+    "year": 1973
+  },
+  {
+    "title": "Cecilia",
+    "artist": "Simon & Garfunkel",
+    "year": 1970
+  },
+  {
+    "title": "Cocaine",
+    "artist": "Eric Clapton",
+    "year": 1977
+  },
+  {
+    "title": "Vincent",
+    "artist": "Don McLean",
+    "year": 1971
+  },
+  {
+    "title": "Rivers of Babylon",
+    "artist": "Boney M.",
+    "year": 1978
+  },
+  {
+    "title": "Got to Be Real",
+    "artist": "Cheryl Lynn",
+    "year": 1978
+  },
+  {
+    "title": "Rebel Rebel",
+    "artist": "David Bowie",
+    "year": 1974
+  },
+  {
+    "title": "Let Your Love Flow",
+    "artist": "The Bellamy Brothers",
+    "year": 1976
+  },
+  {
+    "title": "Best of My Love",
+    "artist": "The Emotions",
+    "year": 1977
+  },
+  {
+    "title": "Bridge Over Troubled Water",
+    "artist": "Simon & Garfunkel",
+    "year": 1970
+  },
+  {
+    "title": "All My Love",
+    "artist": "Led Zeppelin",
+    "year": 1979
+  },
+  {
+    "title": "I’m On Fire",
+    "artist": "5000 Volts",
+    "year": 1975
+  },
+  {
+    "title": "Go West",
+    "artist": "Village People",
+    "year": 1979
+  },
+  {
+    "title": "Fire",
+    "artist": "The Pointer Sisters",
+    "year": 1978
+  },
+  {
+    "title": "Co-Co",
+    "artist": "Sweet",
+    "year": 1971
+  },
+  {
+    "title": "SUMMER BREEZE",
+    "artist": "The Isley Brothers",
+    "year": 1973
+  },
+  {
+    "title": "Why Did You Do It?",
+    "artist": "Stretch",
+    "year": 1975
+  },
+  {
+    "title": "Beach Baby",
+    "artist": "First Class",
+    "year": 1974
+  },
+  {
+    "title": "Get It On",
+    "artist": "T. Rex",
+    "year": 1971
+  },
+  {
+    "title": "Oye Como Va",
+    "artist": "Santana",
+    "year": 1970
+  },
+  {
+    "title": "Saturday Night",
+    "artist": "Bay City Rollers",
+    "year": 1973
+  },
+  {
+    "title": "Freedom Blues",
+    "artist": "Little Richard",
+    "year": 1970
+  },
+  {
+    "title": "Mexico",
+    "artist": "Les Humphries Singers",
+    "year": 1972
+  },
+  {
+    "title": "I Love Rock N Roll",
+    "artist": "The Arrows",
+    "year": 1975
+  },
+  {
+    "title": "Lay Your Love on Me",
+    "artist": "Racey",
+    "year": 1978
+  },
+  {
+    "title": "Rote Rosen",
+    "artist": "Freddy Breck",
+    "year": 1973
+  },
+  {
+    "title": "You Ain't Seen Nothing Yet",
+    "artist": "Bachman-Turner Overdrive",
+    "year": 1974
+  },
+  {
+    "title": "Shake Your Booty",
+    "artist": "KC & The Sunshine Band",
+    "year": 1976
+  },
+  {
+    "title": "Goin' Home",
+    "artist": "The Osmonds",
+    "year": 1973
+  },
+  {
+    "title": "Sacramento (A Wonderful Town)",
+    "artist": "Middle Of The Road",
+    "year": 1971
+  },
+  {
+    "title": "Er gehört zu mir",
+    "artist": "Marianne Rosenberg",
+    "year": 1975
+  },
+  {
+    "title": "Die Roboter",
+    "artist": "Kraftwerk",
+    "year": 1978
+  },
+  {
+    "title": "Das Model",
+    "artist": "Kraftwerk",
+    "year": 1978
+  },
+  {
+    "title": "You Can Get It If You Really Want",
+    "artist": "Desmond Dekker",
+    "year": 1970
+  },
+  {
+    "title": "Father And Son",
+    "artist": "Cat Stevens",
+    "year": 1970
+  },
+  {
+    "title": "Lady In Black",
+    "artist": "Uriah Heep",
+    "year": 1971
+  },
+  {
+    "title": "The Night They Drove Old Dixie Down",
+    "artist": "Joan Baez",
+    "year": 1971
+  },
+  {
+    "title": "Dreams Are Ten A Penny",
+    "artist": "John Kincade",
+    "year": 1972
+  },
+  {
+    "title": "This Flight Tonight",
+    "artist": "Nazareth",
+    "year": 1973
+  },
+  {
+    "title": "Ballroom Blitz",
+    "artist": "Sweet",
+    "year": 1973
+  },
+  {
+    "title": "Far Far Away",
+    "artist": "Slade",
+    "year": 1974
+  },
+  {
+    "title": "Cat's in the Cradle",
+    "artist": "Harry Chapin",
+    "year": 1974
+  },
+  {
+    "title": "Fly Robin Fly",
+    "artist": "Silver Convention",
+    "year": 1975
+  },
+  {
+    "title": "Moviestar",
+    "artist": "Harpo",
+    "year": 1975
+  },
+  {
+    "title": "Jeans On",
+    "artist": "David Dundas",
+    "year": 1976
+  },
+  {
+    "title": "In Zaire",
+    "artist": "Johnny Wakelin",
+    "year": 1976
+  },
+  {
+    "title": "Living Next Door to Alice",
+    "artist": "Smokie",
+    "year": 1976
+  },
+  {
+    "title": "Mull Of Kintyre",
+    "artist": "Wings",
+    "year": 1977
+  },
+  {
+    "title": "Don't Let Me Be Misunderstood",
+    "artist": "Santa Esmeralda",
+    "year": 1977
+  },
+  {
+    "title": "If You Can't Give Me Love",
+    "artist": "Suzi Quatro",
+    "year": 1978
+  },
+  {
+    "title": "A Walk In The Park",
+    "artist": "Nick Straker Band",
+    "year": 1979
+  },
+  {
+    "title": "Lucifer",
+    "artist": "The Alan Parsons Project",
+    "year": 1979
+  },
+  {
+    "title": "Song of Joy",
+    "artist": "Miguel Ríos",
+    "year": 1970
+  },
+  {
+    "title": "Yellow River",
+    "artist": "Christie",
+    "year": 1970
+  },
+  {
+    "title": "Joy To The World",
+    "artist": "Three Dog Night",
+    "year": 1971
+  },
+  {
+    "title": "(Is This The Way To) Amarillo",
+    "artist": "Tony Christie",
+    "year": 1971
+  },
+  {
+    "title": "Take Me Home, Country Roads",
+    "artist": "John Denver",
+    "year": 1971
+  },
+  {
+    "title": "Never Ending Song Of Love",
+    "artist": "The New Seekers",
+    "year": 1971
+  },
+  {
+    "title": "Chirpy Chirpy Cheep Cheep",
+    "artist": "Middle Of The Road",
+    "year": 1971
+  },
+  {
+    "title": "I Can See Clearly Now",
+    "artist": "Johnny Nash",
+    "year": 1972
+  },
+  {
+    "title": "Song Sung Blue",
+    "artist": "Neil Diamond",
+    "year": 1972
+  },
+  {
+    "title": "Please Mr. Postman",
+    "artist": "Carpenters",
+    "year": 1974
+  },
+  {
+    "title": "Mandy",
+    "artist": "Barry Manilow",
+    "year": 1974
+  },
+  {
+    "title": "All By Myself",
+    "artist": "Eric Carmen",
+    "year": 1975
+  },
+  {
+    "title": "That's the Way (I Like It)",
+    "artist": "KC & The Sunshine Band",
+    "year": 1975
+  },
+  {
+    "title": "I Only Wanna Be with You",
+    "artist": "Bay City Rollers",
+    "year": 1976
+  },
+  {
+    "title": "Heaven Must Be Missing An Angel",
+    "artist": "Tavares",
+    "year": 1976
+  },
+  {
+    "title": "I Love to Love",
+    "artist": "Tina Charles",
+    "year": 1976
+  },
+  {
+    "title": "Silly Love Songs",
+    "artist": "Wings",
+    "year": 1976
+  },
+  {
+    "title": "You're The Greatest Lover",
+    "artist": "Luv'",
+    "year": 1978
+  },
+  {
+    "title": "Kiss You All Over",
+    "artist": "Exile",
+    "year": 1978
+  },
+  {
+    "title": "Because the Night",
+    "artist": "Patti Smith",
+    "year": 1978
+  },
+  {
+    "title": "We Don't Talk Anymore",
+    "artist": "Cliff Richard",
+    "year": 1979
+  },
+  {
+    "title": "Iris",
+    "artist": "The Goo Goo Dolls",
+    "year": 1998
+  },
+  {
+    "title": "Paranoid",
+    "artist": "Black Sabbath",
+    "year": 1970
+  },
+  {
+    "title": "Whole Lotta Love",
+    "artist": "Led Zeppelin",
+    "year": 1969
+  },
+  {
+    "title": "Starman (Original Single Mix)",
+    "artist": "David Bowie",
+    "year": 1972
+  },
+  {
+    "title": "Jump",
+    "artist": "Van Halen",
+    "year": 1983
+  },
+  {
+    "title": "Song 2",
+    "artist": "Blur",
+    "year": 1997
+  },
+  {
+    "title": "Thunderstruck",
+    "artist": "AC/DC",
+    "year": 1990
+  },
+  {
+    "title": "Push",
+    "artist": "Matchbox Twenty",
+    "year": 1996
+  },
+  {
+    "title": "La Grange",
+    "artist": "ZZ Top",
+    "year": 1973
+  },
+  {
+    "title": "Mama, I'm Coming Home",
+    "artist": "Ozzy Osbourne",
+    "year": 1991
+  },
+  {
+    "title": "Hotel California",
+    "artist": "Eagles",
+    "year": 1976
+  },
+  {
+    "title": "Ventura Highway",
+    "artist": "America, George Martin",
+    "year": 1972
+  },
+  {
+    "title": "Run to the Hills",
+    "artist": "Iron Maiden",
+    "year": 1982
+  },
+  {
+    "title": "Blitzkrieg Bop",
+    "artist": "Ramones",
+    "year": 1976
+  },
+  {
+    "title": "SEEIN’ STARS",
+    "artist": "Turnstile",
+    "year": 2025
+  },
+  {
+    "title": "American Idiot",
+    "artist": "Green Day",
+    "year": 2004
+  },
+  {
+    "title": "Iron Man",
+    "artist": "Black Sabbath",
+    "year": 1970
+  },
+  {
+    "title": "I Believe in a Thing Called Love",
+    "artist": "The Darkness",
+    "year": 2003
+  },
+  {
+    "title": "Epic",
+    "artist": "Faith No More",
+    "year": 1989
+  },
+  {
+    "title": "Smells Like Teen Spirit",
+    "artist": "Nirvana",
+    "year": 1991
+  },
+  {
+    "title": "Enter Sandman",
+    "artist": "Metallica",
+    "year": 1991
+  },
+  {
+    "title": "Scar Tissue",
+    "artist": "Red Hot Chili Peppers",
+    "year": 1999
+  },
+  {
+    "title": "(I Can't Get No) Satisfaction",
+    "artist": "The Rolling Stones",
+    "year": 1965
+  },
+  {
+    "title": "Another One Bites The Dust",
+    "artist": "Queen",
+    "year": 1980
+  },
+  {
+    "title": "When Doves Cry",
+    "artist": "Prince",
+    "year": 1984
+  },
+  {
+    "title": "Home Again",
+    "artist": "Shihad",
+    "year": 1996
+  },
+  {
+    "title": "Lonely Boy",
+    "artist": "The Black Keys",
+    "year": 2011
+  },
+  {
+    "title": "Feel like Makin' Love",
+    "artist": "Bad Company",
+    "year": 1975
+  },
+  {
+    "title": "I'll Be There for You - Theme From \"Friends\"",
+    "artist": "The Rembrandts",
+    "year": 1995
+  },
+  {
+    "title": "Purple Rain",
+    "artist": "Prince",
+    "year": 1984
+  },
+  {
+    "title": "3AM",
+    "artist": "Matchbox Twenty",
+    "year": 1996
+  },
+  {
+    "title": "Stairway to Heaven",
+    "artist": "Led Zeppelin",
+    "year": 1971
+  },
+  {
+    "title": "Under the Bridge",
+    "artist": "Red Hot Chili Peppers",
+    "year": 1991
+  },
+  {
+    "title": "All The Small Things",
+    "artist": "blink-182",
+    "year": 1999
+  },
+  {
+    "title": "Basket Case",
+    "artist": "Green Day",
+    "year": 1994
+  },
+  {
+    "title": "Take Me Away (from Freaky Friday)",
+    "artist": "Lash",
+    "year": 2001
+  },
+  {
+    "title": "Smoke on the Water",
+    "artist": "Deep Purple",
+    "year": 1972
+  },
+  {
+    "title": "Beautiful Day",
+    "artist": "U2",
+    "year": 2000
+  },
+  {
+    "title": "Kiss",
+    "artist": "Prince",
+    "year": 1986
+  },
+  {
+    "title": "Run to Paradise",
+    "artist": "Choirboys",
+    "year": 1987
+  },
+  {
+    "title": "Everlong",
+    "artist": "Foo Fighters",
+    "year": 1997
+  },
+  {
+    "title": "Heart of Gold",
+    "artist": "Neil Young",
+    "year": 1972
+  },
+  {
+    "title": "Alone with You",
+    "artist": "Sunnyboys",
+    "year": 1981
+  },
+  {
+    "title": "Walk This Way",
+    "artist": "Aerosmith",
+    "year": 1975
+  },
+  {
+    "title": "Otherside",
+    "artist": "Red Hot Chili Peppers",
+    "year": 1999
+  },
+  {
+    "title": "Blue Monday",
+    "artist": "New Order",
+    "year": 1983
+  },
+  {
+    "title": "Gravity",
+    "artist": "The Superjesus",
+    "year": 2000
+  },
+  {
+    "title": "Teenagers",
+    "artist": "My Chemical Romance",
+    "year": 2006
+  },
+  {
+    "title": "Born in the U.S.A.",
+    "artist": "Bruce Springsteen",
+    "year": 1984
+  },
+  {
+    "title": "Misery Business",
+    "artist": "Paramore",
+    "year": 2007
+  },
+  {
+    "title": "Solid Rock",
+    "artist": "Goanna",
+    "year": 1982
+  },
+  {
+    "title": "I'm Just a Kid",
+    "artist": "Simple Plan",
+    "year": 2002
+  },
+  {
+    "title": "I Miss You",
+    "artist": "blink-182",
+    "year": 2003
+  },
+  {
+    "title": "Supermassive Black Hole",
+    "artist": "Muse",
+    "year": 2006
+  },
+  {
+    "title": "White Wedding",
+    "artist": "Billy Idol",
+    "year": 1982
+  },
+  {
+    "title": "You're Gonna Go Far, Kid",
+    "artist": "The Offspring",
+    "year": 2008
+  },
+  {
+    "title": "Slide",
+    "artist": "The Goo Goo Dolls",
+    "year": 1998
+  },
+  {
+    "title": "Semi-Charmed Life",
+    "artist": "Third Eye Blind",
+    "year": 1997
+  },
+  {
+    "title": "Backseat",
+    "artist": "Balu Brigada",
+    "year": 2025
+  },
+  {
+    "title": "You Oughta Know",
+    "artist": "Alanis Morissette",
+    "year": 1995
+  },
+  {
+    "title": "Get Set",
+    "artist": "Taxiride",
+    "year": 1999
+  },
+  {
+    "title": "Take on Me",
+    "artist": "a-ha",
+    "year": 1985
+  },
+  {
+    "title": "! (The Song Formerly Known As)",
+    "artist": "Regurgitator",
+    "year": 1997
+  },
+  {
+    "title": "You Really Got Me",
+    "artist": "The Kinks",
+    "year": 1964
+  },
+  {
+    "title": "Ace of Spades",
+    "artist": "Motörhead",
+    "year": 1980
+  },
+  {
+    "title": "Howlin' for You",
+    "artist": "The Black Keys",
+    "year": 2010
+  },
+  {
+    "title": "Hungry Like the Wolf",
+    "artist": "Duran Duran",
+    "year": 1982
+  },
+  {
+    "title": "Feel It Still",
+    "artist": "Portugal. The Man",
+    "year": 2017
+  },
+  {
+    "title": "I'm Gonna Be (500 Miles)",
+    "artist": "The Proclaimers",
+    "year": 1988
+  },
+  {
+    "title": "Welcome To The Jungle",
+    "artist": "Guns N' Roses",
+    "year": 1987
+  },
+  {
+    "title": "Start Me Up",
+    "artist": "The Rolling Stones",
+    "year": 1981
+  },
+  {
+    "title": "Don't Stop Believin'",
+    "artist": "Journey",
+    "year": 1981
+  },
+  {
+    "title": "Hanging Out To Dry",
+    "artist": "Florence Road",
+    "year": 2026
+  },
+  {
+    "title": "Back In Black",
+    "artist": "AC/DC",
+    "year": 1980
+  },
+  {
+    "title": "Sideways",
+    "artist": "Balu Brigada",
+    "year": 2025
+  },
+  {
+    "title": "Born To Be Wild",
+    "artist": "Steppenwolf",
+    "year": 1968
+  },
+  {
+    "title": "Black Fingernails, Red Wine",
+    "artist": "Eskimo Joe",
+    "year": 2006
+  },
+  {
+    "title": "Sweet Child O' Mine",
+    "artist": "Guns N' Roses",
+    "year": 1987
+  },
+  {
+    "title": "Wonderwall (Remastered)",
+    "artist": "Oasis",
+    "year": 1995
+  },
+  {
+    "title": "Edge of Seventeen",
+    "artist": "Stevie Nicks",
+    "year": 1981
+  },
+  {
+    "title": "Living in the 70's - 2009 Remaster",
+    "artist": "Skyhooks",
+    "year": 1974
+  },
+  {
+    "title": "Come As You Are",
+    "artist": "Nirvana",
+    "year": 1991
+  },
+  {
+    "title": "A Little Love",
+    "artist": "Biffy Clyro",
+    "year": 2025
+  },
+  {
+    "title": "Livin' on a Prayer",
+    "artist": "Bon Jovi",
+    "year": 1986
+  },
+  {
+    "title": "I Got You",
+    "artist": "Split Enz",
+    "year": 1979
+  },
+  {
+    "title": "Priscilla",
+    "artist": "Les Votives",
+    "year": 2024
+  },
+  {
+    "title": "Loser",
+    "artist": "Beck",
+    "year": 1993
+  },
+  {
+    "title": "Gravity",
+    "artist": "Jon Toogood",
+    "year": 2024
+  },
+  {
+    "title": "Know Your Product - 2004 Remaster",
+    "artist": "The Saints",
+    "year": 1978
+  },
+  {
+    "title": "Should I Stay or Should I Go",
+    "artist": "The Clash",
+    "year": 1982
+  },
+  {
+    "title": "Killing in the Name",
+    "artist": "Rage Against the Machine",
+    "year": 1992
+  },
+  {
+    "title": "Photograph",
+    "artist": "Nickelback",
+    "year": 2005
+  },
+  {
+    "title": "Down with the Sickness",
+    "artist": "Disturbed",
+    "year": 2000
+  },
+  {
+    "title": "Give It Away",
+    "artist": "Red Hot Chili Peppers",
+    "year": 1991
+  },
+  {
+    "title": "Like a Rolling Stone",
+    "artist": "Bob Dylan",
+    "year": 1965
+  },
+  {
+    "title": "Me and Bobby McGee",
+    "artist": "Janis Joplin",
+    "year": 1971
+  },
+  {
+    "title": "Long Cool Woman (In a Black Dress)",
+    "artist": "The Hollies",
+    "year": 1971
+  },
+  {
+    "title": "New York Groove",
+    "artist": "Hello",
+    "year": 1975
+  },
+  {
+    "title": "Run Run Run",
+    "artist": "Jo Jo Gunne",
+    "year": 1972
+  },
+  {
+    "title": "American Girl",
+    "artist": "Tom Petty and the Heartbreakers",
+    "year": 1976
+  },
+  {
+    "title": "Spanish Stroll",
+    "artist": "Mink DeVille",
+    "year": 1977
+  },
+  {
+    "title": "Back In The U.S.S.R.",
+    "artist": "The Beatles",
+    "year": 1968
+  },
+  {
+    "title": "Ramblin' Man",
+    "artist": "The Allman Brothers Band",
+    "year": 1973
+  },
+  {
+    "title": "I Got A Line On You",
+    "artist": "Spirit",
+    "year": 1968
+  },
+  {
+    "title": "Addicted To Love",
+    "artist": "Robert Palmer",
+    "year": 1985
+  },
+  {
+    "title": "Ooh La La",
+    "artist": "Faces",
+    "year": 1973
+  },
+  {
+    "title": "Cum on Feel the Noize",
+    "artist": "Quiet Riot",
+    "year": 1983
+  },
+  {
+    "title": "Rockin' All Over The World",
+    "artist": "Status Quo",
+    "year": 1977
+  },
+  {
+    "title": "The Way It Is",
+    "artist": "Bruce Hornsby and the Range",
+    "year": 1986
+  },
+  {
+    "title": "Bad To The Bone",
+    "artist": "George Thorogood & The Destroyers",
+    "year": 1982
+  },
+  {
+    "title": "Mississippi Queen",
+    "artist": "Mountain",
+    "year": 1970
+  },
+  {
+    "title": "What I Like About You",
+    "artist": "The Romantics",
+    "year": 1980
+  },
+  {
+    "title": "Since You Been Gone",
+    "artist": "Rainbow",
+    "year": 1979
+  },
+  {
+    "title": "Jessie's Girl",
+    "artist": "Rick Springfield",
+    "year": 1981
+  },
+  {
+    "title": "Going Up The Country",
+    "artist": "Canned Heat",
+    "year": 1968
+  },
+  {
+    "title": "Radar Love",
+    "artist": "Golden Earring",
+    "year": 1973
+  },
+  {
+    "title": "New York Groove",
+    "artist": "Ace Frehley",
+    "year": 1978
+  },
+  {
+    "title": "I Hear You Knocking",
+    "artist": "Dave Edmunds",
+    "year": 1970
+  },
+  {
+    "title": "Owner of a Lonely Heart",
+    "artist": "Yes",
+    "year": 1983
+  },
+  {
+    "title": "Wanna Rock",
+    "artist": "April Wine",
+    "year": 1981
+  },
+  {
+    "title": "Bette Davis Eyes",
+    "artist": "Kim Carnes",
+    "year": 1981
+  },
+  {
+    "title": "Tiger Feet",
+    "artist": "Mud",
+    "year": 1974
+  },
+  {
+    "title": "She Came In Through The Bathroom Window",
+    "artist": "The Beatles",
+    "year": 1969
+  },
+  {
+    "title": "Can I Kick It?",
+    "artist": "A Tribe Called Quest",
+    "year": 1990
+  },
+  {
+    "title": "Nuthin' but a \"G\" Thang",
+    "artist": "Dr. Dre",
+    "year": 1992
+  },
+  {
+    "title": "C.R.E.A.M.",
+    "artist": "Wu-Tang Clan",
+    "year": 1993
+  },
+  {
+    "title": "Gin and Juice",
+    "artist": "Snoop Dogg",
+    "year": 1993
+  },
+  {
+    "title": "Juicy",
+    "artist": "The Notorious B.I.G.",
+    "year": 1994
+  },
+  {
+    "title": "N.Y. State of Mind",
+    "artist": "Nas",
+    "year": 1994
+  },
+  {
+    "title": "Big Poppa",
+    "artist": "The Notorious B.I.G.",
+    "year": 1994
+  },
+  {
+    "title": "Gangsta's Paradise",
+    "artist": "Coolio",
+    "year": 1995
+  },
+  {
+    "title": "California Love",
+    "artist": "2Pac",
+    "year": 1996
+  },
+  {
+    "title": "Ambitionz Az a Ridah",
+    "artist": "2Pac",
+    "year": 1996
+  },
+  {
+    "title": "If I Ruled the World (Imagine That)",
+    "artist": "Nas",
+    "year": 1996
+  },
+  {
+    "title": "Hypnotize",
+    "artist": "The Notorious B.I.G.",
+    "year": 1997
+  },
+  {
+    "title": "Doo Wop (That Thing)",
+    "artist": "Ms. Lauryn Hill",
+    "year": 1998
+  },
+  {
+    "title": "Changes",
+    "artist": "2Pac",
+    "year": 1998
+  },
+  {
+    "title": "Hard Knock Life (Ghetto Anthem)",
+    "artist": "JAY-Z",
+    "year": 1998
+  },
+  {
+    "title": "Still D.R.E.",
+    "artist": "Dr. Dre",
+    "year": 1999
+  },
+  {
+    "title": "Party Up (Up in Here)",
+    "artist": "DMX",
+    "year": 1999
+  },
+  {
+    "title": "Get Ur Freak On",
+    "artist": "Missy Elliott",
+    "year": 2001
+  },
+  {
+    "title": "Ride wit Me",
+    "artist": "Nelly",
+    "year": 2001
+  },
+  {
+    "title": "Break Ya Neck",
+    "artist": "Busta Rhymes",
+    "year": 2001
+  },
+  {
+    "title": "Work It",
+    "artist": "Missy Elliott",
+    "year": 2002
+  },
+  {
+    "title": "99 Problems",
+    "artist": "JAY-Z",
+    "year": 2003
+  },
+  {
+    "title": "Where Is the Love?",
+    "artist": "The Black Eyed Peas",
+    "year": 2003
+  },
+  {
+    "title": "Stand Up",
+    "artist": "Ludacris",
+    "year": 2003
+  },
+  {
+    "title": "Frontin'",
+    "artist": "Pharrell Williams",
+    "year": 2003
+  },
+  {
+    "title": "Drop It Like It's Hot",
+    "artist": "Snoop Dogg",
+    "year": 2004
+  },
+  {
+    "title": "A Milli",
+    "artist": "Lil Wayne",
+    "year": 2008
+  },
+  {
+    "title": "Lollipop",
+    "artist": "Lil Wayne",
+    "year": 2008
+  },
+  {
+    "title": "Live Your Life",
+    "artist": "T.I.",
+    "year": 2008
+  },
+  {
+    "title": "Devuélveme a mi chica",
+    "artist": "Hombres G",
+    "year": 1985
+  },
+  {
+    "title": "Marta tiene un marcapasos",
+    "artist": "Hombres G",
+    "year": 1986
+  },
+  {
+    "title": "Suéltate el pelo",
+    "artist": "Hombres G",
+    "year": 1988
+  },
+  {
+    "title": "Venezia",
+    "artist": "Hombres G",
+    "year": 1985
+  },
+  {
+    "title": "Yo No Me Llamo Javier",
+    "artist": "Los Toreros Muertos",
+    "year": 1986
+  },
+  {
+    "title": "En algún lugar",
+    "artist": "Duncan Dhu",
+    "year": 1987
+  },
+  {
+    "title": "A tu lado",
+    "artist": "Duncan Dhu",
+    "year": 1994
+  },
+  {
+    "title": "Lobo-hombre en París",
+    "artist": "La Unión",
+    "year": 1984
+  },
+  {
+    "title": "La flaca",
+    "artist": "Jarabe De Palo",
+    "year": 1996
+  },
+  {
+    "title": "De Música Ligera - Remasterizado 2007",
+    "artist": "Soda Stereo",
+    "year": 1990
+  },
+  {
+    "title": "Persiana Americana - Remasterizado 2007",
+    "artist": "Soda Stereo",
+    "year": 1986
+  },
+  {
+    "title": "Cuando Pase El Temblor - Remasterizado 2007",
+    "artist": "Soda Stereo",
+    "year": 1985
+  },
+  {
+    "title": "En La Ciudad De La Furia - Remasterizado 2007",
+    "artist": "Soda Stereo",
+    "year": 1988
+  },
+  {
+    "title": "Matador - Remasterizado 2008",
+    "artist": "Los Fabulosos Cadillacs",
+    "year": 1993
+  },
+  {
+    "title": "Vasos Vacíos - Remasterizado 2008",
+    "artist": "Los Fabulosos Cadillacs",
+    "year": 1993
+  },
+  {
+    "title": "Mal Bicho - Remasterizado 2008",
+    "artist": "Los Fabulosos Cadillacs",
+    "year": 1995
+  },
+  {
+    "title": "Manuel Santillán, el León (Versión Reggae) - Remasterizado 2008",
+    "artist": "Los Fabulosos Cadillacs",
+    "year": 1992
+  },
+  {
+    "title": "Lamento Boliviano",
+    "artist": "Los Enanitos Verdes",
+    "year": 1994
+  },
+  {
+    "title": "La Muralla Verde",
+    "artist": "Los Enanitos Verdes",
+    "year": 1986
+  },
+  {
+    "title": "Mi Primer Dia Sin Ti",
+    "artist": "Los Enanitos Verdes",
+    "year": 1994
+  },
+  {
+    "title": "El Extraño del Pelo Largo",
+    "artist": "Los Enanitos Verdes",
+    "year": 1987
+  },
+  {
+    "title": "El Baile De Los Que Sobran",
+    "artist": "Los Prisioneros",
+    "year": 1986
+  },
+  {
+    "title": "Tren Al Sur - 1996 Remaster",
+    "artist": "Los Prisioneros",
+    "year": 1990
+  },
+  {
+    "title": "La Voz De Los '80",
+    "artist": "Los Prisioneros",
+    "year": 1984
+  },
+  {
+    "title": "¿Quién Mató a Marilyn?",
+    "artist": "Los Prisioneros",
+    "year": 1984
+  },
+  {
+    "title": "Bolero Falaz",
+    "artist": "Aterciopelados",
+    "year": 1995
+  },
+  {
+    "title": "Florecita Rockera",
+    "artist": "Aterciopelados",
+    "year": 1995
+  },
+  {
+    "title": "El Estuche",
+    "artist": "Aterciopelados",
+    "year": 1998
+  },
+  {
+    "title": "Baracunatana",
+    "artist": "Aterciopelados",
+    "year": 1996
+  },
+  {
+    "title": "De Madrugada",
+    "artist": "Ekhymosis",
+    "year": 1997
+  },
+  {
+    "title": "Ciudad Pacifico",
+    "artist": "Ekhymosis",
+    "year": 1994
+  },
+  {
+    "title": "Afuera",
+    "artist": "Caifanes",
+    "year": 1994
+  },
+  {
+    "title": "La Negra Tomasa - Bilongo - Versión Tropical",
+    "artist": "Caifanes",
+    "year": 1989
+  },
+  {
+    "title": "Nubes",
+    "artist": "Caifanes",
+    "year": 1992
+  },
+  {
+    "title": "Miedo",
+    "artist": "Caifanes",
+    "year": 1994
+  },
+  {
+    "title": "Oye Mi Amor",
+    "artist": "Maná",
+    "year": 1992
+  },
+  {
+    "title": "Vivir Sin Aire",
+    "artist": "Maná",
+    "year": 1992
+  },
+  {
+    "title": "Me Vale",
+    "artist": "Maná",
+    "year": 1992
+  },
+  {
+    "title": "El Desierto",
+    "artist": "Maná",
+    "year": 1992
+  },
+  {
+    "title": "Last Resort",
+    "artist": "Papa Roach",
+    "year": 2000
+  },
+  {
+    "title": "She Hates Me",
+    "artist": "Puddle Of Mudd",
+    "year": 2001
+  },
+  {
+    "title": "It's Not Over",
+    "artist": "Daughtry",
+    "year": 2006
+  },
+  {
+    "title": "Break Stuff",
+    "artist": "Limp Bizkit",
+    "year": 2000
+  },
+  {
+    "title": "Addicted",
+    "artist": "Saving Abel",
+    "year": 2008
+  },
+  {
+    "title": "One Step Closer",
+    "artist": "Linkin Park",
+    "year": 2003
+  },
+  {
+    "title": "Lips Of An Angel",
+    "artist": "Hinder",
+    "year": 1995
+  },
+  {
+    "title": "Even Flow",
+    "artist": "Pearl Jam",
+    "year": 1991
+  },
+  {
+    "title": "It's Been Awhile",
+    "artist": "Staind",
+    "year": 2001
+  },
+  {
+    "title": "Cold",
+    "artist": "Crossfade",
+    "year": 2002
+  },
+  {
+    "title": "Higher",
+    "artist": "Creed",
+    "year": 1999
+  },
+  {
+    "title": "Over You",
+    "artist": "Daughtry",
+    "year": 2006
+  },
+  {
+    "title": "Second Chance",
+    "artist": "Shinedown",
+    "year": 2000
+  },
+  {
+    "title": "Blurry",
+    "artist": "Puddle Of Mudd",
+    "year": 2001
+  },
+  {
+    "title": "Outside",
+    "artist": "Staind",
+    "year": 2001
+  },
+  {
+    "title": "Headstrong",
+    "artist": "Trapt",
+    "year": 2002
+  },
+  {
+    "title": "Drive",
+    "artist": "Incubus",
+    "year": 1999
+  },
+  {
+    "title": "Hanging By A Moment",
+    "artist": "Lifehouse",
+    "year": 2001
+  },
+  {
+    "title": "Scars",
+    "artist": "Papa Roach",
+    "year": 2004
+  },
+  {
+    "title": "I Hate Everything About You",
+    "artist": "Three Days Grace",
+    "year": 2003
+  },
+  {
+    "title": "Like a Stone",
+    "artist": "Audioslave",
+    "year": 2003
+  },
+  {
+    "title": "With Arms Wide Open",
+    "artist": "Creed",
+    "year": 2001
+  },
+  {
+    "title": "Click Click Boom",
+    "artist": "Saliva",
+    "year": 2000
+  },
+  {
+    "title": "Far Away",
+    "artist": "Nickelback",
+    "year": 2005
+  },
+  {
+    "title": "Dare You to Move",
+    "artist": "Switchfoot",
+    "year": 2003
+  },
+  {
+    "title": "Be Yourself",
+    "artist": "Audioslave",
+    "year": 2005
+  },
+  {
+    "title": "Meant to Live",
+    "artist": "Switchfoot",
+    "year": 2003
+  },
+  {
+    "title": "Youth of the Nation",
+    "artist": "P.O.D.",
+    "year": 2001
+  },
+  {
+    "title": "Through Glass",
+    "artist": "Stone Sour",
+    "year": 2006
+  },
+  {
+    "title": "My Sacrifice",
+    "artist": "Creed",
+    "year": 2001
+  },
+  {
+    "title": "Chop Suey!",
+    "artist": "System Of A Down",
+    "year": 2001
+  },
+  {
+    "title": "Show Me How to Live",
+    "artist": "Audioslave",
+    "year": 2003
+  },
+  {
+    "title": "The Reason",
+    "artist": "Hoobastank",
+    "year": 2003
+  },
+  {
+    "title": "Somewhere I Belong",
+    "artist": "Linkin Park",
+    "year": 2003
+  },
+  {
+    "title": "Smooth Criminal",
+    "artist": "Alien Ant Farm",
+    "year": 2000
+  },
+  {
+    "title": "I Am the Highway",
+    "artist": "Audioslave",
+    "year": 2002
+  },
+  {
+    "title": "The Red",
+    "artist": "Chevelle",
+    "year": 2002
+  },
+  {
+    "title": "Best of You",
+    "artist": "Foo Fighters",
+    "year": 2005
+  },
+  {
+    "title": "Shimmer",
+    "artist": "Fuel",
+    "year": 1998
+  },
+  {
+    "title": "Rockstar",
+    "artist": "Nickelback",
+    "year": 2005
+  },
+  {
+    "title": "Unwell",
+    "artist": "Matchbox Twenty",
+    "year": 2002
+  },
+  {
+    "title": "Glycerine",
+    "artist": "Bush",
+    "year": 1996
+  },
+  {
+    "title": "The Diary of Jane",
+    "artist": "Breaking Benjamin",
+    "year": 2006
+  },
+  {
+    "title": "Rollin' (Air Raid Vehicle)",
+    "artist": "Limp Bizkit",
+    "year": 2000
+  },
+  {
+    "title": "Paralyzer",
+    "artist": "Finger Eleven",
+    "year": 2007
+  },
+  {
+    "title": "The Kids Aren't Alright",
+    "artist": "The Offspring",
+    "year": 1998
+  },
+  {
+    "title": "Broken",
+    "artist": "Seether",
+    "year": 2002
+  },
+  {
+    "title": "Crawling",
+    "artist": "Linkin Park",
+    "year": 2001
+  },
+  {
+    "title": "Wide Awake",
+    "artist": "Audioslave",
+    "year": 2006
+  },
+  {
+    "title": "Breath",
+    "artist": "Breaking Benjamin",
+    "year": 2006
+  },
+  {
+    "title": "Sound of Madness",
+    "artist": "Shinedown",
+    "year": 2008
+  },
+  {
+    "title": "Savin' Me",
+    "artist": "Nickelback",
+    "year": 2005
+  },
+  {
+    "title": "Fake It",
+    "artist": "Seether",
+    "year": 2007
+  },
+  {
+    "title": "Hemorrhage (In My Hands)",
+    "artist": "Fuel",
+    "year": 2000
+  },
+  {
+    "title": "Take A Look Around",
+    "artist": "Limp Bizkit",
+    "year": 2000
+  },
+  {
+    "title": "Face Down",
+    "artist": "The Red Jumpsuit Apparatus",
+    "year": 2006
+  },
+  {
+    "title": "So Far Away",
+    "artist": "Staind",
+    "year": 2003
+  },
+  {
+    "title": "Cochise",
+    "artist": "Audioslave",
+    "year": 2002
+  },
+  {
+    "title": "Crazy Bitch",
+    "artist": "Buckcherry",
+    "year": 2006
+  },
+  {
+    "title": "Aerials",
+    "artist": "System Of A Down",
+    "year": 2001
+  },
+  {
+    "title": "The Kill",
+    "artist": "Thirty Seconds To Mars",
+    "year": 2005
+  },
+  {
+    "title": "My Own Summer (Shove It)",
+    "artist": "Deftones",
+    "year": 1997
+  },
+  {
+    "title": "Plush",
+    "artist": "Stone Temple Pilots",
+    "year": 1993
+  },
+  {
+    "title": "Everything You Want",
+    "artist": "Vertical Horizon",
+    "year": 1999
+  },
+  {
+    "title": "Better Than Me",
+    "artist": "Hinder",
+    "year": 2005
+  },
+  {
+    "title": "Boom",
+    "artist": "P.O.D.",
+    "year": 2001
+  },
+  {
+    "title": "Toxicity",
+    "artist": "System Of A Down",
+    "year": 2001
+  },
+  {
+    "title": "Bawitdaba",
+    "artist": "Kid Rock",
+    "year": 1998
+  },
+  {
+    "title": "Animal I Have Become",
+    "artist": "Three Days Grace",
+    "year": 2006
+  },
+  {
+    "title": "Lonely Day",
+    "artist": "System Of A Down",
+    "year": 2005
+  },
+  {
+    "title": "I Stand Alone",
+    "artist": "Godsmack",
+    "year": 2002
+  },
+  {
+    "title": "Be Quiet and Drive (Far Away)",
+    "artist": "Deftones",
+    "year": 1997
+  },
+  {
+    "title": "Gasoline",
+    "artist": "Audioslave",
+    "year": 2002
+  },
+  {
+    "title": "Nookie",
+    "artist": "Limp Bizkit",
+    "year": 1999
+  },
+  {
+    "title": "Wish You Were Here",
+    "artist": "Incubus",
+    "year": 2001
+  },
+  {
+    "title": "Never Too Late",
+    "artist": "Three Days Grace",
+    "year": 2006
+  },
+  {
+    "title": "Pardon Me",
+    "artist": "Incubus",
+    "year": 1999
+  },
+  {
+    "title": "My Own Prison",
+    "artist": "Creed",
+    "year": 1998
+  },
+  {
+    "title": "Shadow on the Sun",
+    "artist": "Audioslave",
+    "year": 2003
+  },
+  {
+    "title": "My Hero",
+    "artist": "Foo Fighters",
+    "year": 1999
+  },
+  {
+    "title": "My Way",
+    "artist": "Limp Bizkit",
+    "year": 2000
+  },
+  {
+    "title": "Man in the Box",
+    "artist": "Alice In Chains",
+    "year": 1992
+  },
+  {
+    "title": "Bodies",
+    "artist": "Drowning Pool",
+    "year": 2000
+  },
+  {
+    "title": "Learn to Fly",
+    "artist": "Foo Fighters",
+    "year": 1999
+  },
+  {
+    "title": "Someday",
+    "artist": "Nickelback",
+    "year": 2003
+  },
+  {
+    "title": "The Anthem",
+    "artist": "Good Charlotte",
+    "year": 2002
+  },
+  {
+    "title": "When I Come Around",
+    "artist": "Green Day",
+    "year": 1994
+  },
+  {
+    "title": "Hero",
+    "artist": "Chad Kroeger",
+    "year": 2002
+  },
+  {
+    "title": "Adam's Song",
+    "artist": "blink-182",
+    "year": 1999
+  },
+  {
+    "title": "Una Dos Y Tres",
+    "artist": "Patxi Andion",
+    "year": 1967
+  },
+  {
+    "title": "No importa que llueva",
+    "artist": "Efecto Pasillo",
+    "year": 2012
+  },
+  {
+    "title": "Me encanta - I Love It",
+    "artist": "Nancys Rubias",
+    "year": 2012
+  },
+  {
+    "title": "Despacito",
+    "artist": "Luis Fonsi, Daddy Yankee",
+    "year": 2017
+  },
+  {
+    "title": "Ay Que Dolor",
+    "artist": "Los Chunguitos",
+    "year": 1978
+  },
+  {
+    "title": "Entre mis recuerdos",
+    "artist": "Luz Casal",
+    "year": 1996
+  },
+  {
+    "title": "Pedro Navaja",
+    "artist": "Willie Colón, Rubén Blades",
+    "year": 1978
+  },
+  {
+    "title": "Help, áyudame",
+    "artist": "Tony Ronald",
+    "year": 1970
+  },
+  {
+    "title": "Eres un Temazo",
+    "artist": "Suu",
+    "year": 2019
+  },
+  {
+    "title": "Felicidad",
+    "artist": "Al Bano And Romina Power",
+    "year": 1982
+  },
+  {
+    "title": "La Quiero A Morir",
+    "artist": "Manzanita",
+    "year": 1981
+  },
+  {
+    "title": "Feliz",
+    "artist": "Bustamante",
+    "year": 2002
+  },
+  {
+    "title": "Canción Bonita",
+    "artist": "Carlos Vives, Ricky Martin",
+    "year": 2021
+  },
+  {
+    "title": "Sera Porque Te Amo",
+    "artist": "Ricchi E Poveri",
+    "year": 1981
+  },
+  {
+    "title": "La Bachata",
+    "artist": "Manuel Turizo",
+    "year": 2022
+  },
+  {
+    "title": "Quién Diría",
+    "artist": "DePol",
+    "year": 2023
+  },
+  {
+    "title": "Bulería",
+    "artist": "David Bisbal",
+    "year": 2004
+  },
+  {
+    "title": "Quiereme",
+    "artist": "El Barrio",
+    "year": 2003
+  },
+  {
+    "title": "Promesas que no valen nada",
+    "artist": "Los Piratas",
+    "year": 1997
+  },
+  {
+    "title": "Te Estoy Amando Locamente",
+    "artist": "Las Grecas",
+    "year": 1974
+  },
+  {
+    "title": "Caliente, caliente",
+    "artist": "Raffaella Carrà",
+    "year": 1981
+  },
+  {
+    "title": "Cuando Salí De Cuba",
+    "artist": "Celia Cruz",
+    "year": 1967
+  },
+  {
+    "title": "Toda una Vida",
+    "artist": "Antonio Machín",
+    "year": 1947
+  },
+  {
+    "title": "Bonito y sabroso",
+    "artist": "Beny Moré",
+    "year": 1953
+  },
+  {
+    "title": "Se acabó",
+    "artist": "María Jiménez",
+    "year": 1978
+  },
+  {
+    "title": "Súper Supermán",
+    "artist": "Miguel Bosé",
+    "year": 1977
+  },
+  {
+    "title": "Hey",
+    "artist": "Julio Iglesias",
+    "year": 1981
+  },
+  {
+    "title": "El ataque de las chicas cocodrilo",
+    "artist": "Hombres G",
+    "year": 1986
+  },
+  {
+    "title": "Puede Ser",
+    "artist": "Conchita",
+    "year": 2007
+  },
+  {
+    "title": "Me Llamas",
+    "artist": "José Luis Perales",
+    "year": 1979
+  },
+  {
+    "title": "Malos Tiempos para la Lírica",
+    "artist": "Golpes Bajos",
+    "year": 1984
+  },
+  {
+    "title": "Siempre me quedará",
+    "artist": "Bebe",
+    "year": 2004
+  },
+  {
+    "title": "Picky",
+    "artist": "Joey Montana",
+    "year": 2015
+  },
+  {
+    "title": "SAOKO",
+    "artist": "ROSALÍA",
+    "year": 2022
+  },
+  {
+    "title": "KESI",
+    "artist": "Camilo",
+    "year": 2021
+  },
+  {
+    "title": "1000COSAS",
+    "artist": "Lola Indigo, Manuel Turizo",
+    "year": 2022
+  },
+  {
+    "title": "Pasaba por Aqui",
+    "artist": "Luis Eduardo Aute",
+    "year": 1975
+  },
+  {
+    "title": "Por el Bulevar de los Sueños Rotos",
+    "artist": "Joaquín Sabina",
+    "year": 1984
+  },
+  {
+    "title": "Cántame",
+    "artist": "Maria Del Monte",
+    "year": 1988
+  },
+  {
+    "title": "Otro Día Más Sin Verte",
+    "artist": "Jon Secada",
+    "year": 1992
+  },
+  {
+    "title": "El Mundo",
+    "artist": "Jimmy Fontana",
+    "year": 1965
+  },
+  {
+    "title": "Un violinista en tu tejado",
+    "artist": "Melendi",
+    "year": 2006
+  },
+  {
+    "title": "Para que no me olvides",
+    "artist": "Lorenzo Santamaría",
+    "year": 1975
+  },
+  {
+    "title": "El Cristo de Palacagüina",
+    "artist": "Elsa Baeza",
+    "year": 1977
+  },
+  {
+    "title": "Espiando a mi vecina",
+    "artist": "UN PINGUINO EN MI ASCENSOR",
+    "year": 1989
+  },
+  {
+    "title": "Él no soy yo",
+    "artist": "Blas Cantó",
+    "year": 2016
+  },
+  {
+    "title": "El universo sobre mí",
+    "artist": "Amaral",
+    "year": 2004
+  },
+  {
+    "title": "Yo soy aquél",
+    "artist": "Raphael",
+    "year": 1966
+  },
+  {
+    "title": "Son Ilusiones",
+    "artist": "Los Chichos",
+    "year": 1978
+  },
+  {
+    "title": "Pareja Del Año",
+    "artist": "Sebastian Yatra, Myke Towers",
+    "year": 2021
+  },
+  {
+    "title": "Entre Tu y Yo",
+    "artist": "El Norte",
+    "year": 1987
+  },
+  {
+    "title": "Agradecido",
+    "artist": "Rosendo",
+    "year": 1985
+  },
+  {
+    "title": "Ay Que Gustito Pa Mis Orejas",
+    "artist": "Raimundo Amador",
+    "year": 1995
+  },
+  {
+    "title": "Lo Que no Ves",
+    "artist": "Pol 3.14",
+    "year": 2008
+  },
+  {
+    "title": "Una paloma blanca",
+    "artist": "Los Calis",
+    "year": 1982
+  },
+  {
+    "title": "Champú de huevo",
+    "artist": "Tino Casal",
+    "year": 1985
+  },
+  {
+    "title": "Tractor Amarillo",
+    "artist": "Zapato Veloz",
+    "year": 1992
+  },
+  {
+    "title": "Iberia sumergida",
+    "artist": "Heroes Del Silencio",
+    "year": 1995
+  },
+  {
+    "title": "Música Ligera",
+    "artist": "Ana Mena",
+    "year": 2023
+  },
+  {
+    "title": "Mi Agüita Amarilla",
+    "artist": "Los Toreros Muertos",
+    "year": 1986
+  },
+  {
+    "title": "Volver",
+    "artist": "Carlos Gardel",
+    "year": 1935
+  },
+  {
+    "title": "Chica Ye Ye",
+    "artist": "Conchita Velasco",
+    "year": 1965
+  },
+  {
+    "title": "La Niña Que Llora en Tus Fiestas",
+    "artist": "La Oreja de Van Gogh",
+    "year": 2011
+  },
+  {
+    "title": "Una Noche Sin Ti",
+    "artist": "Burning",
+    "year": 1984
+  },
+  {
+    "title": "El Taxi",
+    "artist": "Osmani Garcia, Pitbull",
+    "year": 2014
+  },
+  {
+    "title": "La La La (Brasil 2014)",
+    "artist": "Shakira, Carlinhos Brown",
+    "year": 2014
+  },
+  {
+    "title": "Vamos Muy Bien",
+    "artist": "Obus",
+    "year": 1987
+  },
+  {
+    "title": "En la Casa de Inés",
+    "artist": "Guaraná",
+    "year": 2003
+  },
+  {
+    "title": "Con los Años Que Me Quedan",
+    "artist": "Gloria Estefan",
+    "year": 1993
+  },
+  {
+    "title": "La vereda de la puerta de atrás",
+    "artist": "Extremoduro",
+    "year": 1996
+  },
+  {
+    "title": "Canela en Rama",
+    "artist": "El Kanka",
+    "year": 2013
+  },
+  {
+    "title": "El ritmo del garaje",
+    "artist": "Loquillo",
+    "year": 1980
+  },
+  {
+    "title": "Esta Cobardía",
+    "artist": "Chiquetete",
+    "year": 1988
+  },
+  {
+    "title": "Te Quiero, Te Quiero",
+    "artist": "Nino Bravo",
+    "year": 1970
+  },
+  {
+    "title": "Nada que perder",
+    "artist": "Pignoise",
+    "year": 2005
+  },
+  {
+    "title": "Se Va El Caimán",
+    "artist": "Billos Caracas Boys",
+    "year": 1950
+  },
+  {
+    "title": "Soy Gitano",
+    "artist": "Camaron De La Isla",
+    "year": 1989
+  },
+  {
+    "title": "Ateo",
+    "artist": "C. Tangana, NATHY PELUSO",
+    "year": 2021
+  },
+  {
+    "title": "Causa Y Efecto",
+    "artist": "Paulina Rubio",
+    "year": 2002
+  },
+  {
+    "title": "Cartita de Amor",
+    "artist": "Niña Pastori",
+    "year": 2000
+  },
+  {
+    "title": "A Dónde Vamos",
+    "artist": "Morat",
+    "year": 2021
+  },
+  {
+    "title": "Que Bonito",
+    "artist": "Rosario",
+    "year": 1996
+  },
+  {
+    "title": "Fumando Espero",
+    "artist": "Sara Montiel",
+    "year": 1958
+  },
+  {
+    "title": "El imperio contraataca",
+    "artist": "LOS NIKIS",
+    "year": 1984
+  },
+  {
+    "title": "Lagrimas De Amor",
+    "artist": "Camela",
+    "year": 1994
+  },
+  {
+    "title": "Pandilleros",
+    "artist": "Dinamita Pa Los Pollos",
+    "year": 1988
+  },
+  {
+    "title": "Son tus Perjumenes Mujer",
+    "artist": "Carlos Mejia Godoy",
+    "year": 1977
+  },
+  {
+    "title": "Derroche",
+    "artist": "Ana Belén",
+    "year": 1985
+  },
+  {
+    "title": "La taberna del Buda",
+    "artist": "Café Quijano",
+    "year": 2000
+  },
+  {
+    "title": "Si tú no estas",
+    "artist": "Rosana",
+    "year": 1996
+  },
+  {
+    "title": "Podría Ser Peor",
+    "artist": "La Casa Azul",
+    "year": 2005
+  },
+  {
+    "title": "El Pozo De Aran",
+    "artist": "Carlos Núñez",
+    "year": 1996
+  },
+  {
+    "title": "Tómame o Déjame",
+    "artist": "Mocedades",
+    "year": 1973
+  },
+  {
+    "title": "Si No Te Hubieras Ido",
+    "artist": "Tamara",
+    "year": 2002
+  },
+  {
+    "title": "Corazón de neón",
+    "artist": "Orquesta Mondragon",
+    "year": 1984
+  },
+  {
+    "title": "Te regalo",
+    "artist": "Carlos Baute",
+    "year": 2007
+  },
+  {
+    "title": "Alegría de Vivir",
+    "artist": "Ray Heredia",
+    "year": 1991
+  },
+  {
+    "title": "El Toro Guapo",
+    "artist": "El Fary",
+    "year": 1993
+  },
+  {
+    "title": "Asi Me Gusta a Mi",
+    "artist": "Chimo Bayo",
+    "year": 1991
+  },
+  {
+    "title": "La Barbacoa",
+    "artist": "Georgie Dann",
+    "year": 1988
+  },
+  {
+    "title": "Mi Gato",
+    "artist": "Rosario",
+    "year": 1992
+  },
+  {
+    "title": "Solo Si Es Contigo",
+    "artist": "Bombai, Bebe",
+    "year": 2017
+  },
+  {
+    "title": "Me Voy",
+    "artist": "Julieta Venegas",
+    "year": 2006
+  },
+  {
+    "title": "Pan y mantequilla",
+    "artist": "Efecto Pasillo",
+    "year": 2013
+  },
+  {
+    "title": "Soldadito marinero",
+    "artist": "Fito y Fitipaldis",
+    "year": 2003
+  },
+  {
+    "title": "Europe's Living A Celebration",
+    "artist": "Rosa López",
+    "year": 2002
+  },
+  {
+    "title": "DESPECHÁ",
+    "artist": "ROSALÍA",
+    "year": 2022
+  },
+  {
+    "title": "La Tortura",
+    "artist": "Shakira, Alejandro Sanz",
+    "year": 2005
+  },
+  {
+    "title": "A quién le importa",
+    "artist": "Alaska Y Dinarama",
+    "year": 1986
+  },
+  {
+    "title": "El Gato Que Está Triste y Azul",
+    "artist": "Roberto Carlos",
+    "year": 1972
+  },
+  {
+    "title": "Son de Amores",
+    "artist": "Andy & Lucas",
+    "year": 2003
+  },
+  {
+    "title": "Soy Yo",
+    "artist": "Bomba Estéreo",
+    "year": 2015
+  },
+  {
+    "title": "Achilipú",
+    "artist": "Dolores Vargas",
+    "year": 1969
+  },
+  {
+    "title": "Cuando Tú Vas",
+    "artist": "Chenoa",
+    "year": 2002
+  },
+  {
+    "title": "Cuando zarpa el amor",
+    "artist": "Camela",
+    "year": 2000
+  },
+  {
+    "title": "Háblame de Ti",
+    "artist": "Pecos",
+    "year": 1979
+  },
+  {
+    "title": "Rayos de Sol",
+    "artist": "José de Rico, Henry Mendez",
+    "year": 2011
+  },
+  {
+    "title": "19 Dias y 500 Noches",
+    "artist": "Joaquín Sabina",
+    "year": 1999
+  },
+  {
+    "title": "Las Chicas Son Guerreras",
+    "artist": "COZ",
+    "year": 1981
+  },
+  {
+    "title": "El Canario",
+    "artist": "No Me Pises Que Llevo Chanclas",
+    "year": 1990
+  },
+  {
+    "title": "Sola (Con un desconocido)",
+    "artist": "Ole Ole",
+    "year": 1986
+  },
+  {
+    "title": "Mediterraneo",
+    "artist": "Los Rebeldes",
+    "year": 1988
+  },
+  {
+    "title": "El Baile del Gorila",
+    "artist": "Melody",
+    "year": 2001
+  },
+  {
+    "title": "Se Me Enamora el Alma",
+    "artist": "Isabel Pantoja",
+    "year": 1989
+  },
+  {
+    "title": "Fantastic Shine",
+    "artist": "Love of Lesbian",
+    "year": 2016
+  },
+  {
+    "title": "Sincericidio",
+    "artist": "Leiva",
+    "year": 2018
+  }
+]
