@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>HITSTER 8-BIT - Control</title>
+    <title>HITSTER 8-BIT - Jugador</title>
     <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
@@ -51,7 +51,6 @@
         .btn-gold { background: #eab308; color: #090d1f; border-color: #fef08a; }
         #status-msg { color: #fde047; font-size: 1rem; min-height: 20px; }
 
-        /* Pantalla de juego */
         #play-screen { display: none; flex: 1; flex-direction: column; gap: 12px; }
         #top-bar {
             display: flex; justify-content: space-between; align-items: center;
@@ -62,6 +61,13 @@
             background: #1e293b; border: 4px solid #38bdf8;
             box-shadow: 0 5px 0 #090d1f; padding: 16px; text-align: center;
         }
+        #buzzer-btn {
+            width: 100%; padding: 38px 16px; font-size: 1.05rem;
+            background: #dc2626; border: 5px solid #fbbf24;
+            box-shadow: 0 8px 0 #7f1d1d; border-radius: 16px; margin-top: 8px;
+        }
+        #buzzer-btn:active { transform: translateY(5px); box-shadow: 0 3px 0 #7f1d1d; }
+
         .timeline-wrap {
             display: flex; flex-direction: column; gap: 8px;
             overflow-y: auto; padding-bottom: 20px;
@@ -73,8 +79,7 @@
         }
         .tl-card {
             background: #090d1f; border: 3px solid #fbbf24;
-            padding: 10px 12px; display: flex; align-items: center; gap: 12px;
-            text-align: left;
+            padding: 10px 12px; display: flex; align-items: center; gap: 12px; text-align: left;
         }
         .tl-year {
             font-family: 'Press Start 2P', monospace; font-size: 0.9rem;
@@ -89,7 +94,7 @@
             background: #2563eb; border: 2px solid #fff; padding: 5px 10px;
             font-weight: bold; display: flex; align-items: center; gap: 6px;
         }
-        .token-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+        .token-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
         .token-actions button { flex: 1; font-size: 0.6rem; padding: 10px 6px; }
     </style>
 </head>
@@ -105,8 +110,8 @@
             <div id="status-msg"></div>
         </div>
         <div class="card">
-            <span style="font-size:0.95rem; color:#93c5fd;">¿Esta es la pantalla de la sala?</span>
-            <a href="host.html" class="link-btn btn-gold">📺 ABRIR PANTALLA (TABLET)</a>
+            <span style="font-size:0.95rem; color:#93c5fd;">¿Esta es la tablet del Juez?</span>
+            <a href="host.html" class="link-btn btn-gold">⚖️ ABRIR PANTALLA DEL JUEZ</a>
         </div>
     </div>
 
@@ -116,10 +121,15 @@
             <span>💿 <span id="p-cards">0</span> | ⭐ <span id="p-tokens">2</span></span>
         </div>
 
-        <!-- Caja de espera / estado -->
+        <!-- Caja de estado / espera / timbre -->
         <div class="box" id="status-box">
-            <div style="font-size:1.25rem; font-weight:bold;">🎮 ¡CONECTADO!</div>
-            <div id="status-sub" style="color:#93c5fd; margin-top:6px;">Mira la tablet para iniciar...</div>
+            <div id="status-title" style="font-size:1.25rem; font-weight:bold;">🎮 ¡CONECTADO!</div>
+            <div id="status-sub" style="color:#93c5fd; margin-top:6px;">Esperando al Juez para iniciar...</div>
+            <div class="token-actions" id="listen-tokens" style="display:none;">
+                <button class="btn-blue" id="btn-skip-song">⭐ CAMBIAR CANCIÓN (1⭐)</button>
+                <button class="btn-gold" id="btn-buy-card">⭐ COMPRAR CARTA (3⭐)</button>
+            </div>
+            <button id="buzzer-btn" style="display:none;">🙋 ¡YO LA SÉ!</button>
         </div>
 
         <!-- Caja de Draft 10/n Artistas -->
@@ -134,20 +144,16 @@
             <button class="btn-green" id="btn-draft-send" style="width:100%; margin-top:8px;">✔ ENVIAR MIS ARTISTAS</button>
         </div>
 
-        <!-- Caja de turno activo (colocar en timeline) -->
+        <!-- Caja desbloqueada por el Juez para colocar en timeline -->
         <div id="turn-box" style="display:none; flex-direction:column; gap:8px; flex:1;">
-            <div class="box" style="padding:10px; border-color:#fbbf24;">
-                <strong class="pf" style="font-size:0.7rem; color:#fbbf24;">🎧 ¿EN QUÉ AÑO SALIÓ?</strong>
+            <div class="box" style="padding:10px; border-color:#4ade80;">
+                <strong class="pf" style="font-size:0.7rem; color:#4ade80;">✅ ¡BIEN! AHORA UBICA EL AÑO:</strong>
                 <div style="font-size:0.95rem; color:#cbd5e1; margin-top:4px;">Toca el hueco correcto en tu línea del tiempo:</div>
-            </div>
-            <div class="token-actions" id="token-actions">
-                <button class="btn-blue" id="btn-skip-song">⭐ CAMBIAR CANCIÓN (1⭐)</button>
-                <button class="btn-gold" id="btn-buy-card">⭐ COMPRAR CARTA (3⭐)</button>
             </div>
             <div class="timeline-wrap" id="timeline-slots"></div>
         </div>
 
-        <!-- Vista pasiva de tu timeline mientras esperas -->
+        <!-- Vista pasiva de tu timeline -->
         <div id="passive-tl-wrap" style="display:none; flex-direction:column; gap:6px;">
             <div class="pf" style="font-size:0.65rem; color:#93c5fd; margin-top:4px;">TU LÍNEA DEL TIEMPO:</div>
             <div class="timeline-wrap" id="passive-timeline"></div>
@@ -167,7 +173,10 @@
         const btnConnect = document.getElementById('btn-connect');
 
         const statusBox = document.getElementById('status-box');
+        const statusTitle = document.getElementById('status-title');
         const statusSub = document.getElementById('status-sub');
+        const listenTokens = document.getElementById('listen-tokens');
+        const buzzerBtn = document.getElementById('buzzer-btn');
         const draftBox = document.getElementById('draft-box');
         const turnBox = document.getElementById('turn-box');
         const passiveWrap = document.getElementById('passive-tl-wrap');
@@ -183,6 +192,7 @@
         let myTokens = 2;
         let currentRoundId = 0;
         let hasPlacedThisRound = false;
+        let lockedOutFiesta = false;
         let draftLimit = 2;
         let draftArtists = [];
         let draftLocked = false;
@@ -207,7 +217,7 @@
             if (client) client.end(true);
 
             btnConnect.disabled = true;
-            statusMsg.textContent = 'Conectando con la tablet...';
+            statusMsg.textContent = 'Conectando con el Juez...';
 
             client = mqtt.connect(BROKER_URL, {
                 clientId: 'hs_' + clientId, clean: true, connectTimeout: 6000,
@@ -251,9 +261,8 @@
                     renderPassiveTimeline();
                     if (data.draftActive) showDraftUI(data.draftMax || 2);
                 } else if (data.type === 'draft-config') {
-                    if (data.active) {
-                        showDraftUI(data.maxPerPlayer);
-                    } else {
+                    if (data.active) showDraftUI(data.maxPerPlayer);
+                    else {
                         draftBox.style.display = 'none';
                         statusBox.style.display = 'block';
                     }
@@ -262,33 +271,91 @@
                     myTokens = data.tokens ?? myTokens;
                     updateHeader();
                     renderPassiveTimeline();
-                } else if (data.type === 'round-start') {
+                } else if (data.type === 'round-listen') {
                     currentRoundId = data.roundId;
                     hasPlacedThisRound = false;
+                    lockedOutFiesta = false;
                     draftBox.style.display = 'none';
+                    turnBox.style.display = 'none';
+                    statusBox.style.display = 'block';
                     myTimeline = data.timeline || myTimeline;
                     myTokens = data.tokens ?? myTokens;
                     updateHeader();
+                    renderPassiveTimeline();
 
-                    const isMyTurn = data.mode === 'fiesta' || data.activeId === clientId;
-                    if (isMyTurn) {
-                        statusBox.style.display = 'none';
-                        passiveWrap.style.display = 'none';
-                        turnBox.style.display = 'flex';
-                        // Ocultar acciones de ficha en modo fiesta para evitar confusión
-                        document.getElementById('token-actions').style.display = data.mode === 'fiesta' ? 'none' : 'flex';
+                    if (data.mode === 'fiesta') {
+                        listenTokens.style.display = 'none';
+                        buzzerBtn.style.display = 'block';
+                        buzzerBtn.disabled = false;
+                        statusBox.style.borderColor = '#fbbf24';
+                        statusTitle.innerHTML = '🎧 ¡ESCUCHA!';
+                        statusSub.textContent = 'Si sabes la canción o artista, toca el botón rápido:';
+                    } else if (data.activeId === clientId) {
+                        buzzerBtn.style.display = 'none';
+                        listenTokens.style.display = 'flex';
                         document.getElementById('btn-skip-song').disabled = myTokens < 1;
                         document.getElementById('btn-buy-card').disabled = myTokens < 3;
-                        renderInteractiveSlots();
+                        statusBox.style.borderColor = '#fbbf24';
+                        statusTitle.innerHTML = '🎙️ ¡ES TU TURNO!';
+                        statusSub.textContent = 'Di en voz alta el ARTISTA o la CANCIÓN al Juez para poder colocarla.';
                     } else {
-                        turnBox.style.display = 'none';
-                        statusBox.style.display = 'block';
+                        buzzerBtn.style.display = 'none';
+                        listenTokens.style.display = 'none';
                         statusBox.style.borderColor = '#38bdf8';
-                        statusBox.innerHTML = `<div style="font-size:1.2rem;">🎧 TURNO DE <span style="color:#fbbf24;">${data.activeName}</span></div><div style="color:#93c5fd; margin-top:6px;">¡Escucha la canción y opina!</div>`;
-                        renderPassiveTimeline();
+                        statusTitle.innerHTML = `🎧 TURNO DE <span style="color:#fbbf24;">${data.activeName}</span>`;
+                        statusSub.textContent = 'Espera mientras intenta adivinar la canción...';
                     }
+                } else if (data.type === 'buzz-locked') {
+                    if (data.roundId !== currentRoundId) return;
+                    buzzerBtn.style.display = 'none';
+                    if (data.buzzerId === clientId) {
+                        statusBox.style.borderColor = '#fbbf24';
+                        statusTitle.innerHTML = '🙋 ¡TOCASTE EL TIMBRE!';
+                        statusSub.textContent = 'Di en voz alta el artista o la canción al Juez...';
+                    } else {
+                        statusBox.style.borderColor = '#38bdf8';
+                        statusTitle.innerHTML = `⏳ ${data.buzzerName} TOCÓ EL TIMBRE`;
+                        statusSub.textContent = 'Esperando decisión del Juez...';
+                    }
+                } else if (data.type === 'buzz-reopen') {
+                    if (data.roundId !== currentRoundId) return;
+                    if (data.failedId === clientId) {
+                        lockedOutFiesta = true;
+                        buzzerBtn.style.display = 'none';
+                        statusBox.style.borderColor = '#f87171';
+                        statusTitle.innerHTML = '❌ FALLASTE ESTA RONDA';
+                        statusSub.textContent = 'Espera a ver si alguien más la sabe.';
+                    } else if (!lockedOutFiesta) {
+                        buzzerBtn.style.display = 'block';
+                        buzzerBtn.disabled = false;
+                        statusBox.style.borderColor = '#fbbf24';
+                        statusTitle.innerHTML = '🔔 ¡TIMBRE ABIERTO DE NUEVO!';
+                        statusSub.textContent = 'El anterior falló. ¿Tú te la sabes?';
+                    }
+                } else if (data.type === 'judge-approved') {
+                    if (data.roundId !== currentRoundId) return;
+                    myTimeline = data.timeline || myTimeline;
+                    myTokens = data.tokens ?? myTokens;
+                    updateHeader();
+                    listenTokens.style.display = 'none';
+                    buzzerBtn.style.display = 'none';
+                    statusBox.style.display = 'none';
+                    passiveWrap.style.display = 'none';
+                    turnBox.style.display = 'flex';
+                    renderInteractiveSlots();
+                } else if (data.type === 'judge-rejected') {
+                    if (data.roundId !== currentRoundId) return;
+                    listenTokens.style.display = 'none';
+                    buzzerBtn.style.display = 'none';
+                    turnBox.style.display = 'none';
+                    statusBox.style.display = 'block';
+                    statusBox.style.borderColor = '#f87171';
+                    statusTitle.innerHTML = `❌ ${data.playerName} NO ADIVINÓ`;
+                    statusSub.innerHTML = `Pierde el turno.<br>Era: <strong>${data.songTitle}</strong> - ${data.songArtist} (${data.songYear})`;
                 } else if (data.type === 'round-result') {
                     turnBox.style.display = 'none';
+                    listenTokens.style.display = 'none';
+                    buzzerBtn.style.display = 'none';
                     statusBox.style.display = 'block';
                     myTimeline = data.timeline || myTimeline;
                     myTokens = data.tokens ?? myTokens;
@@ -297,25 +364,33 @@
 
                     if (data.participated) {
                         statusBox.style.borderColor = data.correct ? '#4ade80' : '#f87171';
-                        statusBox.innerHTML = data.correct
-                            ? `<div style="font-size:1.8rem;">🪙</div><strong class="pf" style="color:#4ade80; font-size:0.85rem;">¡ACERTASTE! (${data.year})</strong><div style="margin-top:6px;">+1 Carta en tu línea del tiempo</div>`
-                            : `<div style="font-size:1.8rem;">💥</div><strong class="pf" style="color:#f87171; font-size:0.85rem;">¡FALLASTE! Era ${data.year}</strong><div style="margin-top:6px; color:#cbd5e1;">${data.title} - ${data.artist}</div>`;
+                        statusTitle.innerHTML = data.correct
+                            ? `<span style="color:#4ade80;">🪙 ¡ACERTASTE EL AÑO! (${data.year})</span>`
+                            : `<span style="color:#f87171;">💥 ¡FALLASTE EL AÑO! Era ${data.year}</span>`;
+                        statusSub.textContent = data.correct ? '+1 Carta en tu línea del tiempo' : `${data.title} - ${data.artist}`;
                     } else {
                         statusBox.style.borderColor = '#fbbf24';
-                        statusBox.innerHTML = `<div style="font-size:1.15rem;">💿 Era del año <strong style="color:#fbbf24;">${data.year}</strong></div><div style="margin-top:4px; color:#cbd5e1;">${data.title} - ${data.artist}</div>`;
+                        statusTitle.innerHTML = `💿 Era del año <span style="color:#fbbf24;">${data.year}</span>`;
+                        statusSub.textContent = `${data.title} - ${data.artist}`;
                     }
                 } else if (data.type === 'gameover') {
                     turnBox.style.display = 'none';
                     draftBox.style.display = 'none';
+                    listenTokens.style.display = 'none';
+                    buzzerBtn.style.display = 'none';
                     statusBox.style.display = 'block';
                     statusBox.style.borderColor = '#fbbf24';
-                    statusBox.innerHTML = `<div style="font-size:2rem;">🏆</div><strong class="pf" style="color:#fbbf24; font-size:0.9rem;">¡FIN DEL JUEGO!</strong><div style="margin-top:8px;">Ganador: <strong>${data.winnerName}</strong></div>`;
+                    statusTitle.innerHTML = '🏆 ¡FIN DEL JUEGO!';
+                    statusSub.innerHTML = `Ganador: <strong>${data.winnerName}</strong>`;
                 } else if (data.type === 'back-lobby') {
                     turnBox.style.display = 'none';
                     passiveWrap.style.display = 'none';
+                    listenTokens.style.display = 'none';
+                    buzzerBtn.style.display = 'none';
                     statusBox.style.display = 'block';
                     statusBox.style.borderColor = '#38bdf8';
-                    statusBox.innerHTML = `<div style="font-size:1.2rem; font-weight:bold;">🎮 EN EL MENÚ</div><div style="color:#93c5fd; margin-top:6px;">Mira la tablet para la siguiente partida...</div>`;
+                    statusTitle.innerHTML = '🎮 EN EL MENÚ';
+                    statusSub.textContent = 'Esperando al Juez para la siguiente partida...';
                 } else if (data.type === 'rejoin') {
                     client.publish(topicHost(), JSON.stringify({ type: 'join', clientId, name: playerName }));
                 }
@@ -349,47 +424,42 @@
         function renderInteractiveSlots() {
             const wrap = document.getElementById('timeline-slots');
             wrap.innerHTML = '';
-
             for (let i = 0; i <= myTimeline.length; i++) {
                 const slotBtn = document.createElement('button');
                 slotBtn.className = 'slot-btn';
-                if (myTimeline.length === 0) {
-                    slotBtn.textContent = '➕ COLOCAR AQUÍ';
-                } else if (i === 0) {
-                    slotBtn.textContent = `⬆️ ANTES DE ${myTimeline[0].year}`;
-                } else if (i === myTimeline.length) {
-                    slotBtn.textContent = `⬇️ DESPUÉS DE ${myTimeline[i - 1].year}`;
-                } else {
-                    slotBtn.textContent = `➕ ENTRE ${myTimeline[i - 1].year} Y ${myTimeline[i].year}`;
-                }
+                if (myTimeline.length === 0) slotBtn.textContent = '➕ COLOCAR AQUÍ';
+                else if (i === 0) slotBtn.textContent = `⬆️ ANTES DE ${myTimeline[0].year}`;
+                else if (i === myTimeline.length) slotBtn.textContent = `⬇️ DESPUÉS DE ${myTimeline[i - 1].year}`;
+                else slotBtn.textContent = `➕ ENTRE ${myTimeline[i - 1].year} Y ${myTimeline[i].year}`;
                 slotBtn.onclick = () => placeCardAt(i);
                 wrap.appendChild(slotBtn);
-
-                if (i < myTimeline.length) {
-                    wrap.appendChild(createCardEl(myTimeline[i]));
-                }
+                if (i < myTimeline.length) wrap.appendChild(createCardEl(myTimeline[i]));
             }
         }
 
         function placeCardAt(slotIdx) {
             if (hasPlacedThisRound || !client || !client.connected) return;
             hasPlacedThisRound = true;
-            client.publish(topicHost(), JSON.stringify({
-                type: 'place', clientId, roundId: currentRoundId, slotIdx
-            }));
+            client.publish(topicHost(), JSON.stringify({ type: 'place', clientId, roundId: currentRoundId, slotIdx }));
             turnBox.style.display = 'none';
             statusBox.style.display = 'block';
             statusBox.style.borderColor = '#fbbf24';
-            statusBox.innerHTML = `<div style="font-size:1.3rem;">🔒 CARTA COLOCADA</div><div style="color:#93c5fd; margin-top:6px;">Mira la tablet para ver el año...</div>`;
+            statusTitle.innerHTML = '🔒 CARTA COLOCADA';
+            statusSub.textContent = 'Esperando confirmación del año...';
         }
 
+        buzzerBtn.onclick = () => {
+            if (lockedOutFiesta || !client || !client.connected) return;
+            buzzerBtn.disabled = true;
+            client.publish(topicHost(), JSON.stringify({ type: 'buzz', clientId, roundId: currentRoundId }));
+        };
+
         document.getElementById('btn-skip-song').onclick = () => {
-            if (myTokens < 1 || hasPlacedThisRound) return;
+            if (myTokens < 1) return;
             client.publish(topicHost(), JSON.stringify({ type: 'use-token', clientId, roundId: currentRoundId, action: 'skip' }));
         };
         document.getElementById('btn-buy-card').onclick = () => {
-            if (myTokens < 3 || hasPlacedThisRound) return;
-            hasPlacedThisRound = true;
+            if (myTokens < 3) return;
             client.publish(topicHost(), JSON.stringify({ type: 'use-token', clientId, roundId: currentRoundId, action: 'buy' }));
         };
 
@@ -428,9 +498,7 @@
             const inp = document.getElementById('draft-input');
             const val = inp.value.trim();
             if (!val || draftArtists.length >= draftLimit) return;
-            if (!draftArtists.some(x => x.toLowerCase() === val.toLowerCase())) {
-                draftArtists.push(val);
-            }
+            if (!draftArtists.some(x => x.toLowerCase() === val.toLowerCase())) draftArtists.push(val);
             inp.value = '';
             renderDraftChips();
         };
@@ -440,12 +508,11 @@
             draftLocked = true;
             document.getElementById('btn-draft-send').disabled = true;
             renderDraftChips();
-            client.publish(topicHost(), JSON.stringify({
-                type: 'draft-picks', clientId, artists: draftArtists
-            }));
+            client.publish(topicHost(), JSON.stringify({ type: 'draft-picks', clientId, artists: draftArtists }));
             draftBox.style.display = 'none';
             statusBox.style.display = 'block';
-            statusBox.innerHTML = `✔ <strong>ARTISTAS ENVIADOS</strong><div style="color:#93c5fd; margin-top:6px;">${draftArtists.join(', ')}</div>`;
+            statusTitle.innerHTML = '✔ ARTISTAS ENVIADOS';
+            statusSub.textContent = draftArtists.join(', ');
         };
 
         btnConnect.addEventListener('click', connectToRoom);
